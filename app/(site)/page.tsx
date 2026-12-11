@@ -1,8 +1,10 @@
 import Link from "next/link";
 import RequestTicket from "@/components/RequestTicket";
+import ServiceSelector from "@/components/ServiceSelector";
 import { clientGroups, company, divisions, process } from "@/lib/site";
 
-export default function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const service = (await searchParams).service || "all";
   return (
     <>
       <section className="hero">
@@ -27,34 +29,11 @@ export default function Home() {
 
       <section className="section" id="services">
         <div className="wrap">
-          <h2>What we supply</h2>
+          <h2>What do you need?</h2>
           <p className="lede" style={{ marginTop: "1rem" }}>
-            Whether you are running a road project, feeding an institution or drilling a borehole for a farm, you deal
-            with one responsive point of contact.
+            Choose a service to see what we supply, who we supply and what to send us for a fast quote.
           </p>
-          <div className="divisions">
-            {divisions.filter((d) => d.slug !== "groceries").map((d) => (
-              <article className="division" key={d.slug}>
-                <div className="division-photo">
-                  <img src={d.photo} alt="" loading="lazy" width={800} height={600} />
-                </div>
-                <div>
-                  <h3>{d.slug === "fresh-produce" ? "Fruit, vegetables, groceries & provisions" : d.name}</h3>
-                  <p className="strap">{d.strap}</p>
-                  <p>{d.intro}</p>
-                  <ul className="tick-list">
-                    {(d.slug === "fresh-produce"
-                      ? [...d.items.slice(0, 4), ...divisions.find((x) => x.slug === "groceries")!.items.slice(0, 4)]
-                      : d.items.slice(0, 8)
-                    ).map((i) => <li key={i}>{i}</li>)}
-                  </ul>
-                  <Link href={`/services/${d.slug}`} className="btn btn-ghost">
-                    {d.slug === "fresh-produce" ? "Produce and groceries" : `More on ${d.short.toLowerCase()}`}
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServiceSelector initial={service} />
         </div>
       </section>
 

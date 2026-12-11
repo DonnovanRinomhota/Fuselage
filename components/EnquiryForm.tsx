@@ -94,7 +94,7 @@ export default function EnquiryForm({ defaultType, defaultService }: { defaultTy
           {status === "sending" ? "Sending request…" : "Send request"}
         </button>
       </div>
-      <p className="small muted">Attachments such as a bill of quantities or tender document can be emailed after you receive your reference.</p>
+      <p className="small muted">We use these details only to answer your request. See our <a href="/privacy">privacy notice</a>. Attachments such as a bill of quantities or tender document can be emailed after you receive your reference.</p>
     </form>
   );
 }

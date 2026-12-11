@@ -20,7 +20,7 @@ export default function SiteFooter() {
               <li><Link href="/about">About us</Link></li>
               <li><Link href="/how-we-work">How we work</Link></li>
               <li><Link href="/contact">Request a quote</Link></li>
-              <li><Link href="/portal">Staff portal (Sofala)</Link></li>
+              <li><Link href="/privacy">Privacy notice</Link></li>
             </ul>
           </div>
           <div>

@@ -6,8 +6,10 @@ import { RecBadge, StateBadge } from "@/components/portal/TenderBits";
 
 export const metadata = { title: "Monthly report" };
 
-const SCREENING_FEE = 2.5; // USD per tender identified and screened (proposal, 26 Nov 2026)
-const COMMISSION = 0.05; // 5% of contract value on contracts won
+// Services agreement draft, 8 Dec 2026: clauses 3.2–3.6 and 4.1
+const SUBSCRIPTION = 30; // USD per month, flat
+const MONTHLY_CAP = 50; // opportunities identified, screened, uploaded and shared per calendar month
+const SUCCESS_FEE = 0.0175; // 1.75% of contract value on contracts awarded from SAS opportunities
 
 const monthName = (ym: string) => new Date(`${ym}-01T12:00:00`).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 const usd = (n: number) => `USD ${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -23,7 +25,7 @@ export default async function Report({ searchParams }: { searchParams: Promise<R
   const byDecision = (d: string) => screened.filter((t) => t.recommendation?.decision === d).length;
   const submitted = 0; // recorded in the next phase (bid submission tracking)
   const wonValue = 0; // recorded in the next phase (contract award tracking)
-  const fee = screened.length * SCREENING_FEE;
+  const used = Math.min(screened.length, MONTHLY_CAP);
 
   return (
     <>
@@ -41,7 +43,7 @@ export default async function Report({ searchParams }: { searchParams: Promise<R
       <p className="muted" style={{ marginTop: ".4rem" }}>Spiritus Agentic Solutions for Fuselage Resources</p>
 
       <div className="today">
-        <div className="panel"><span className="n">{screened.length}</span>Tenders identified and screened</div>
+        <div className="panel"><span className="n">{used}<span className="small muted" style={{ fontSize: "1rem" }}> / {MONTHLY_CAP}</span></span>Opportunities shared this month</div>
         <div className="panel"><span className="n">{pursued.length}</span>Opportunities pursued</div>
         <div className="panel"><span className="n">{submitted}</span>Bids submitted</div>
         <div className="panel"><span className="n">0</span>Contracts won</div>
@@ -66,21 +68,22 @@ export default async function Report({ searchParams }: { searchParams: Promise<R
               </tbody>
             </table>
           </div>
-          <p className="small muted" style={{ marginTop: ".8rem" }}>Tenders Fuselage uploads itself aren&apos;t counted.</p>
+          <p className="small muted" style={{ marginTop: ".8rem" }}>Counts tenders Spiritus identified and shared. Tenders Fuselage uploads itself aren&apos;t counted.</p>
         </section>
 
         <section className="panel">
           <h2>Fees this month</h2>
           <table className="screen-table">
             <tbody>
-              <tr><td>Screening admin fee</td><td>{screened.length} × {usd(SCREENING_FEE)}</td><td style={{ textAlign: "right" }}><b>{usd(fee)}</b></td></tr>
-              <tr><td>Business development (5%)</td><td>{usd(wonValue)} won</td><td style={{ textAlign: "right" }}><b>{usd(wonValue * COMMISSION)}</b></td></tr>
-              <tr><td colSpan={2}><b>Total (excl. VAT)</b></td><td style={{ textAlign: "right" }}><b>{usd(fee + wonValue * COMMISSION)}</b></td></tr>
+              <tr><td>Monthly subscription</td><td>{used} of {MONTHLY_CAP} opportunities</td><td style={{ textAlign: "right" }}><b>{usd(SUBSCRIPTION)}</b></td></tr>
+              <tr><td>Success fee (1.75%)</td><td>{usd(wonValue)} awarded</td><td style={{ textAlign: "right" }}><b>{usd(wonValue * SUCCESS_FEE)}</b></td></tr>
+              <tr><td colSpan={2}><b>Total (excl. VAT)</b></td><td style={{ textAlign: "right" }}><b>{usd(SUBSCRIPTION + wonValue * SUCCESS_FEE)}</b></td></tr>
             </tbody>
           </table>
           <p className="small muted" style={{ marginTop: ".8rem" }}>
-            Rates from the partnership proposal (26 Nov 2026 draft). Website, hosting and marketing are invoiced separately.
-            Contracts won and bid submissions are recorded in the portal from the next phase.
+            Terms from the services agreement draft (8 Dec 2026). The subscription is the same whether fewer than 50
+            or the full 50 opportunities are shared, and an opportunity is counted once even if it&apos;s updated.
+            Subscription invoiced after month end, due on the 15th. Website and hosting are invoiced separately.
           </p>
         </section>
       </div>

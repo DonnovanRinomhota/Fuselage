@@ -18,7 +18,6 @@ export default function SiteHeader() {
           <Link href="/how-we-work">How we work</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/portal" className="portal-link">Staff sign-in</Link>
           <Link href="/contact" className="btn btn-primary">Request a quote</Link>
         </nav>
       </div>
