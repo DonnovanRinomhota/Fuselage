@@ -66,7 +66,7 @@ export type Enquiry = {
   location?: string;
   neededBy?: string;
   message: string;
-  ownerFirst: string;
+  ownerWho: string;
   ownerRole: string;
 };
 
@@ -74,7 +74,7 @@ export function enquiryInternal(e: Enquiry) {
   const subject = `[${e.reference}] ${e.typeLabel}: ${e.service}${e.organisation ? ` for ${e.organisation}` : ""}`;
   const html = layout({
     preheader: `${e.name} sent a request through the website`,
-    heading: `New request for ${e.ownerFirst}`,
+    heading: `New request for ${e.ownerRole}`,
     body:
       p(`${esc(e.name)}${e.organisation ? ` from <b>${esc(e.organisation)}</b>` : ""} sent a request through the website. Reply to this email to answer them directly.`) +
       rows([
@@ -89,7 +89,7 @@ export function enquiryInternal(e: Enquiry) {
         ["Needed by", e.neededBy],
       ]) +
       `<div style="background:#f4f7fa;border-left:4px solid ${WATER};padding:14px 16px;margin:0 0 18px;font-size:15px;line-height:1.55;white-space:pre-wrap;">${esc(e.message)}</div>`,
-    footer: `Routed to ${esc(e.ownerFirst)} (${esc(e.ownerRole)}) by the website. <br>`,
+    footer: `Routed to ${esc(e.ownerWho)} by the website. <br>`,
   });
   const text = `New request ${e.reference} (${e.typeLabel}, ${e.service})\n\nFrom: ${e.name}${e.organisation ? `, ${e.organisation}` : ""}\nEmail: ${e.email}\nPhone: ${e.phone}\nLocation: ${e.location || "-"}\nNeeded by: ${e.neededBy || "-"}\n\n${e.message}\n`;
   return { subject, html, text };
@@ -98,10 +98,10 @@ export function enquiryInternal(e: Enquiry) {
 export function enquiryAutoReply(e: Enquiry) {
   const subject = `We've received your request (${e.reference})`;
   const html = layout({
-    preheader: `Your reference is ${e.reference}. ${e.ownerFirst} will reply.`,
-    heading: `Thank you, ${e.name.split(" ")[0]}. Your request is with ${e.ownerFirst}.`,
+    preheader: `Your reference is ${e.reference}. ${e.ownerWho[0].toUpperCase() + e.ownerWho.slice(1)} will reply.`,
+    heading: `Thank you, ${e.name.split(" ")[0]}. Your request is with ${e.ownerWho}.`,
     body:
-      p(`Your reference is <b>${esc(e.reference)}</b>. ${esc(e.ownerFirst)}, our ${esc(e.ownerRole)}, handles ${esc(e.typeLabel.toLowerCase())} requests and will reply to you.`) +
+      p(`Your reference is <b>${esc(e.reference)}</b>. ${esc(e.ownerWho[0].toUpperCase() + e.ownerWho.slice(1))} handles ${esc(e.typeLabel.toLowerCase())} requests and will reply to you.`) +
       p(`If you have a bill of quantities, tender document or product list, reply to this email and attach it. Quoting your reference helps us match it to your request.`) +
       rows([
         ["Service", e.service],
@@ -113,7 +113,7 @@ export function enquiryAutoReply(e: Enquiry) {
       p(`Need us sooner? Call ${esc(company.phones.join(" or "))}.`),
     footer: `You're receiving this because you sent a request on our website. <br>`,
   });
-  const text = `Thank you, ${e.name}.\n\nYour reference is ${e.reference}. ${e.ownerFirst} (${e.ownerRole}) will reply.\nReply to this email to attach a bill of quantities or tender document.\n\nCall ${company.phones.join(" or ")}.\n\n${company.name}`;
+  const text = `Thank you, ${e.name}.\n\nYour reference is ${e.reference}. ${e.ownerWho[0].toUpperCase() + e.ownerWho.slice(1)} will reply.\nReply to this email to attach a bill of quantities or tender document.\n\nCall ${company.phones.join(" or ")}.\n\n${company.name}`;
   return { subject, html, text };
 }
 

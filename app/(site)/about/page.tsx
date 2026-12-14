@@ -1,8 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { company, team, values } from "@/lib/site";
+import { company, divisions, team } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About us" };
+export const metadata: Metadata = {
+  title: "About us",
+  description: "Fuselage Resources is a unified procurement partner in Norton, Zimbabwe, supplying government entities, institutions, contractors and businesses.",
+};
 
 export default function About() {
   return (
@@ -10,54 +13,42 @@ export default function About() {
       <header className="page-head">
         <div className="wrap">
           <h1>About Fuselage Resources</h1>
-          <p className="lede">
-            A multi-sector supply and service company based in Norton, Zimbabwe. We make procurement simpler by giving
-            clients one responsive point of contact across a broad range of essential products and services.
-          </p>
+          <p className="lede">{company.summary}</p>
         </div>
       </header>
 
       <section className="section">
         <div className="wrap split">
           <div>
-            <h2 style={{ fontSize: "1.6rem" }}>Our vision</h2>
-            <p style={{ marginTop: ".8rem" }}>{company.vision}</p>
+            <h2 style={{ fontSize: "1.6rem" }}>What we do</h2>
+            <p style={{ marginTop: ".8rem" }}>
+              One procurement partner instead of five suppliers. We handle quotations, specifications, order coordination and
+              delivery, and we work alongside procurement teams on tender requirements.
+            </p>
+            <ul className="tick-list" style={{ columns: 1 }}>
+              {divisions.map((d) => <li key={d.slug}><Link href={`/services/${d.slug}`}>{d.name}</Link></li>)}
+            </ul>
           </div>
           <div>
-            <h2 style={{ fontSize: "1.6rem" }}>Our mission</h2>
-            <p style={{ marginTop: ".8rem" }}>{company.mission}</p>
+            <h2 style={{ fontSize: "1.6rem" }}>Who to contact</h2>
+            <table className="clients" style={{ marginTop: ".4rem" }}>
+              <tbody>
+                {Object.values(team).map((t) => (
+                  <tr key={t.role}>
+                    <th scope="row">{t.role}<div className="small muted" style={{ fontWeight: 400 }}>{t.handles}</div></th>
+                    <td><a href={`mailto:${t.email}`}>{t.email}</a><br /><a href={`tel:${t.phone.replace(/\s/g, "")}`}>{t.phone}</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <section className="section bg-chalk" id="team">
-        <div className="wrap">
-          <h2>The people behind the service</h2>
-          <p className="lede" style={{ marginTop: "1rem" }}>
-            A hands-on management team that stays close to every client relationship, from the first enquiry through to
-            delivery and after-sales support.
-          </p>
-          <div className="team">
-            {Object.values(team).map((p) => (
-              <article className="person" key={p.name}>
-                <img src={p.photo} alt={`${p.name}, ${p.role}`} width={400} height={500} />
-                <h3>{p.name}</h3>
-                <p className="role">{p.role}</p>
-                <p className="muted">{p.summary}</p>
-                <span className="handles">Contact for {p.handles.toLowerCase()}</span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <h2>What we stand for</h2>
-          <div className="values">
-            {values.map((v) => <div key={v.name}><h3>{v.name}</h3><p>{v.body}</p></div>)}
-          </div>
-          <p style={{ marginTop: "3rem" }}><Link href="/contact" className="btn btn-primary">Talk to our team</Link></p>
+      <section className="section-tight bg-chalk">
+        <div className="wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+          <p style={{ margin: 0, fontWeight: 600 }}>Looking for a supplier you can rely on?</p>
+          <Link href="/contact" className="btn btn-primary">Request a quotation</Link>
         </div>
       </section>
     </>

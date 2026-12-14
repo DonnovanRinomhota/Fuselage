@@ -3,6 +3,9 @@
 export const company = {
   name: "Fuselage Resources",
   tagline: "Your needs, our priority",
+  positioning: "Unified procurement solutions",
+  summary:
+    "Fuselage Resources is a procurement partner based in Norton, Zimbabwe. We source, quote and deliver what government entities, institutions, contractors, farmers and businesses need, from one point of contact.",
   phones: ["+263 773 239 084", "+263 712 821 973"],
   email: "fuselageresources@outlook.com",
   address: "5686 Knowe, Norton, Zimbabwe",
@@ -12,47 +15,21 @@ export const company = {
     "To deliver high-quality, affordable and reliable products and services, with a focus on customer satisfaction, innovation and community development.",
 };
 
-export type TeamKey = "webster" | "darleen" | "janet";
+export type TeamKey = "director" | "sales" | "operations";
 
-export const team: Record<
-  TeamKey,
-  { name: string; first: string; role: string; summary: string; handles: string; photo: string }
-> = {
-  webster: {
-    name: "Webster Tapiwanashe Chinyoka",
-    first: "Webster",
-    role: "CEO & Managing Director",
-    summary:
-      "Leads strategy, client relationships and overall direction, and is the accountable contact for tenders, major orders and partnerships.",
-    handles: "Tenders and partnerships",
-    photo: "/img/webster.jpg",
-  },
-  darleen: {
-    name: "Darleen Tawananyasha Nyakuyedzwa",
-    first: "Darleen",
-    role: "Sales & Marketing Director",
-    summary:
-      "Leads sales, marketing and client development, overseeing enquiries, quotations and key accounts.",
-    handles: "Quotations and new accounts",
-    photo: "/img/darleen.jpg",
-  },
-  janet: {
-    name: "Janet Danai Chinyoka",
-    first: "Janet",
-    role: "Operations Manager",
-    summary:
-      "Manages day-to-day operations, sourcing, logistics and delivery coordination across all supply divisions.",
-    handles: "Orders and deliveries",
-    photo: "/img/janet.jpg",
-  },
+// Role-based contacts only: no names or photos on the public site (team decision, 13 Dec 2026).
+export const team: Record<TeamKey, { role: string; who: string; handles: string; email: string; phone: string }> = {
+  director: { role: "Director", who: "our Director", handles: "Tenders and partnerships", email: "fuselageresources@outlook.com", phone: "+263 773 239 084" },
+  sales: { role: "Sales & Marketing", who: "our sales team", handles: "Quotations and new accounts", email: "fuselageresources@outlook.com", phone: "+263 773 239 084" },
+  operations: { role: "Operations", who: "our operations team", handles: "Orders and deliveries", email: "fuselageresources@outlook.com", phone: "+263 712 821 973" },
 };
 
 // Enquiry types and who handles them (profile, "Who to contact").
 export const enquiryTypes = [
-  { value: "quote", label: "A quotation", owner: "darleen" as TeamKey },
-  { value: "tender", label: "A tender or partnership", owner: "webster" as TeamKey },
-  { value: "account", label: "A new supply account", owner: "darleen" as TeamKey },
-  { value: "order", label: "An existing order or delivery", owner: "janet" as TeamKey },
+  { value: "quote", label: "A quotation", owner: "sales" as TeamKey },
+  { value: "tender", label: "A tender or partnership", owner: "director" as TeamKey },
+  { value: "account", label: "A new supply account", owner: "sales" as TeamKey },
+  { value: "order", label: "An existing order or delivery", owner: "operations" as TeamKey },
 ] as const;
 
 export type EnquiryType = (typeof enquiryTypes)[number]["value"];
@@ -62,7 +39,6 @@ export type Division = {
   name: string;
   short: string;
   strap: string;
-  photo: string;
   intro: string;
   listTitle: string;
   items: string[];
@@ -79,7 +55,6 @@ export const divisions: Division[] = [
     name: "Borehole drilling & water solutions",
     short: "Borehole drilling",
     strap: "Clean water for a healthier tomorrow",
-    photo: "/img/borehole.jpg",
     intro:
       "Professional borehole drilling for residential, commercial, agricultural and industrial use. Our technicians use modern equipment to deliver reliable, long-lasting water sources, and we coordinate the right rig and resources for each site.",
     listTitle: "Services",
@@ -100,7 +75,6 @@ export const divisions: Division[] = [
     name: "Construction materials supply",
     short: "Construction materials",
     strap: "Building stronger communities",
-    photo: "/img/construction.jpg",
     intro:
       "Construction and infrastructure materials for every size of project, from small developments to civil works and road construction. We work to your specifications, quantities, delivery location and schedule.",
     listTitle: "Products",
@@ -124,7 +98,6 @@ export const divisions: Division[] = [
     name: "Butchery & meat products",
     short: "Butchery & meat",
     strap: "Fresh meat from our own butchery",
-    photo: "/img/butchery.jpg",
     intro:
       "Every cut comes directly from our own butchery. Our cold chain keeps products chilled or frozen as appropriate, hygienically handled and suitably packed, from the butchery to your kitchen.",
     listTitle: "Meat products",
@@ -141,7 +114,6 @@ export const divisions: Division[] = [
     name: "Fruit & vegetables",
     short: "Fruit & vegetables",
     strap: "Fresh produce, sourced and handled with care",
-    photo: "/img/produce.jpg",
     intro:
       "Fresh fruit and vegetables for individuals, institutions and businesses, from daily needs to bulk supply, sourced from trusted growers and suppliers.",
     listTitle: "Fresh produce",
@@ -155,7 +127,6 @@ export const divisions: Division[] = [
     name: "Groceries & provisions",
     short: "Groceries & provisions",
     strap: "Everyday essentials, one supply partner",
-    photo: "/img/produce.jpg",
     intro:
       "A full range of groceries and household provisions alongside our fresh produce, so institutions can place one order with one supplier.",
     listTitle: "Groceries & provisions",
@@ -175,17 +146,25 @@ export const clientGroups = [
 ];
 
 export const process = [
-  { title: "Request & enquiry", body: "You send us your requirements, bill of quantities or tender schedule." },
+  { title: "Request", body: "You send us your requirements, bill of quantities or tender schedule." },
   { title: "Quotation", body: "We confirm specifications and provide a competitive quote." },
-  { title: "Order confirmation", body: "We confirm and process your order, with agreed lead times." },
+  { title: "Order confirmation & payment", body: "We confirm your order or purchase order, lead times and payment terms, whether you pay upfront or after delivery." },
   { title: "Delivery", body: "We deliver on time to your location, including phased deliveries." },
 ];
 
-export const values = [
-  { name: "Integrity", body: "We do what is right, with transparent communication and professional conduct." },
-  { name: "Reliability", body: "We deliver on agreed specifications, quantities and timelines." },
-  { name: "Quality", body: "We never compromise on product suitability, handling and standards." },
-  { name: "Customer focus", body: "Every supply plan is shaped around our clients' needs." },
-  { name: "Teamwork", body: "We grow together with our people, suppliers and clients." },
-  { name: "Sustainability", body: "We build for future generations and the communities we serve." },
+// Past clients for the scrolling strip on the homepage. Empty = strip hidden.
+// Ernest is compiling the list (13 Dec 2026). Confirm Fuselage may name each client before adding it.
+export const pastClients: string[] = [];
+
+// Plain-language search phrases clients use (call, 13 Dec 2026). Used in page metadata.
+export const keywords = [
+  "unified procurement solutions",
+  "procurement services Zimbabwe",
+  "tender supplier Zimbabwe",
+  "help with tender application Zimbabwe",
+  "construction materials supplier Harare",
+  "borehole drilling Zimbabwe",
+  "institutional food supplier Zimbabwe",
+  "groceries supplier for schools and hospitals Zimbabwe",
+  "Norton supplier",
 ];

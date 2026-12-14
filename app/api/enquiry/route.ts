@@ -6,9 +6,9 @@ import { divisions, enquiryTypes, team } from "@/lib/site";
 export const runtime = "nodejs";
 
 const ROUTES: Record<string, string | undefined> = {
-  webster: process.env.TENDERS_INBOX_EMAIL || process.env.ROUTE_TENDERS_EMAIL,
-  darleen: process.env.ROUTE_QUOTES_EMAIL,
-  janet: process.env.ROUTE_ORDERS_EMAIL,
+  director: process.env.TENDERS_INBOX_EMAIL || process.env.ROUTE_TENDERS_EMAIL,
+  sales: process.env.ROUTE_QUOTES_EMAIL,
+  operations: process.env.ROUTE_ORDERS_EMAIL,
 };
 const FALLBACK = "fuselageresources@outlook.com";
 
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
     location: clean(body.location, 200) || undefined,
     neededBy: clean(body.needed_by, 20) || undefined,
     message: clean(body.message, 5000),
-    ownerFirst: owner.first,
+    ownerWho: owner.who,
     ownerRole: owner.role,
   };
 
@@ -94,7 +94,7 @@ export async function POST(req: Request) {
   }
   if (!toCustomer.ok) console.warn("[enquiry] auto-reply failed", e.reference, toCustomer.error);
 
-  return NextResponse.json({ reference: e.reference, routedTo: owner.first });
+  return NextResponse.json({ reference: e.reference, routedTo: owner.role });
 }
 
 function makeReference() {

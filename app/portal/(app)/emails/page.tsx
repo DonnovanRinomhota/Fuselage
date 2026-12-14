@@ -10,7 +10,7 @@ const sampleEnquiry: Enquiry = {
   name: "Tendai Moyo", organisation: "Chegutu Rural District Council", email: "procurement@example.org", phone: "+263 77 000 0000",
   location: "Chegutu", neededBy: "2026-12-10",
   message: "Please quote for 400 bags of cement (32.5N) and 20 cubic metres of river sand delivered to our Chegutu depot.",
-  ownerFirst: "Darleen", ownerRole: "Sales & Marketing Director",
+  ownerWho: "our sales team", ownerRole: "Sales & Marketing",
 };
 
 function build(key: string) {

@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import { company, divisions, enquiryTypes, team, type EnquiryType } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact & request a quote" };
+export const metadata: Metadata = {
+  title: "Request a quotation",
+  description: "Send your requirements, bill of quantities or tender schedule to Fuselage Resources and get a reference number straight away.",
+};
 
 export default async function Contact({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const type = (enquiryTypes.some((t) => t.value === sp.type) ? sp.type : "quote") as EnquiryType;
-  const service = divisions.some((d) => d.slug === sp.service) ? sp.service! : divisions[0].slug;
+  const service = divisions.some((d) => d.slug === sp.service) ? sp.service! : "";
 
   return (
     <>
       <header className="page-head">
         <div className="wrap">
-          <h1>Contact & request a quote</h1>
+          <h1>Request a quotation</h1>
           <p className="lede">Send your requirements and the right person replies. You get a reference number straight away.</p>
         </div>
       </header>
@@ -21,26 +24,15 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         <div className="wrap split split-7-4">
           <EnquiryForm defaultType={type} defaultService={service} />
           <aside className="stack">
-            <div>
-              <h2 style={{ fontSize: "1.3rem" }}>Call or WhatsApp</h2>
-              <p style={{ marginTop: ".5rem" }}>
-                {company.phones.map((p) => <span key={p}><a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a><br /></span>)}
-              </p>
+            <div className="panel">
+              <h2 style={{ fontSize: "1.2rem" }}>What happens next</h2>
+              <ol className="steps-small">
+                <li>You get a reference number straight away, and a copy by email.</li>
+                <li>The right person picks it up: {team.director.who} for tenders, {team.sales.who} for quotations and accounts, {team.operations.who} for orders.</li>
+                <li>We reply with questions or a quotation.</li>
+              </ol>
             </div>
-            <div>
-              <h2 style={{ fontSize: "1.3rem" }}>Email</h2>
-              <p style={{ marginTop: ".5rem" }}><a href={`mailto:${company.email}`}>{company.email}</a></p>
-            </div>
-            <div>
-              <h2 style={{ fontSize: "1.3rem" }}>Visit</h2>
-              <p style={{ marginTop: ".5rem" }}>{company.address}</p>
-            </div>
-            <div>
-              <h2 style={{ fontSize: "1.3rem" }}>Who handles what</h2>
-              <ul style={{ paddingLeft: "1.1rem", marginTop: ".5rem" }}>
-                {Object.values(team).map((p) => <li key={p.name}><b>{p.handles}:</b> {p.first}</li>)}
-              </ul>
-            </div>
+            <p className="small muted">Prefer to call? {company.phones[0]}</p>
           </aside>
         </div>
       </section>

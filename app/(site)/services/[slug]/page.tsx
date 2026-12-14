@@ -10,7 +10,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const d = divisions.find((x) => x.slug === slug);
-  return d ? { title: d.name, description: d.intro } : {};
+  return d ? { title: `${d.name} in Zimbabwe`, description: d.intro } : {};
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,13 +22,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <header className="page-head">
-        <div className="wrap split" style={{ alignItems: "center" }}>
+        <div className="wrap">
           <div>
             <p className="crumb"><Link href="/#services">Services</Link></p>
             <h1>{d.name}</h1>
             <p className="lede">{d.strap}</p>
           </div>
-          <img src={d.photo} alt="" width={800} height={600} style={{ borderRadius: "var(--radius-m)", aspectRatio: "4/3", objectFit: "cover" }} />
         </div>
       </header>
 

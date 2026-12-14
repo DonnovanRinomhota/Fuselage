@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { keywords } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
-  title: { default: "Fuselage Resources | Borehole drilling, construction materials & supply, Norton", template: "%s | Fuselage Resources" },
+  title: { default: "Fuselage Resources | Unified procurement solutions in Zimbabwe", template: "%s | Fuselage Resources" },
   description:
-    "Multi-sector supplier in Norton, Zimbabwe: borehole drilling, construction materials, butchery and meat, fresh produce, groceries and provisions for government, institutions, contractors, farmers and households.",
+    "Fuselage Resources is a procurement partner in Norton, Zimbabwe: tender supply, construction materials, borehole drilling, meat, fresh produce and groceries for government, institutions and businesses.",
+  keywords,
   icons: { icon: "/img/logo.png" },
   openGraph: {
     type: "website",
     siteName: "Fuselage Resources",
-    title: "Fuselage Resources | Water, building materials and food supply, Norton",
-    description: "Borehole drilling, construction materials, meat, fresh produce and groceries from one Norton team.",
-    images: [{ url: "/img/construction.jpg" }],
+    title: "Fuselage Resources | Unified procurement solutions in Zimbabwe",
+    description: "Tender supply, construction materials, borehole drilling and food supply from one procurement partner in Zimbabwe.",
   },
 };
 

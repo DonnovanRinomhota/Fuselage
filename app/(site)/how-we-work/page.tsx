@@ -33,6 +33,7 @@ export default function HowWeWork() {
             <p className="lede" style={{ marginTop: "1rem" }}>A complete request gets a faster quote.</p>
           </div>
           <div className="stack">
+            <div><h3>Payment</h3><p className="muted">Terms are agreed when your order or purchase order is confirmed: upfront, or after delivery.</p></div>
             <div><h3>Tenders</h3><p className="muted">The tender schedule or bid document, closing date and any clarifications issued.</p></div>
             <div><h3>Construction materials</h3><p className="muted">Bill of quantities or material list with grades, preferred brands, delivery address and required date.</p></div>
             <div><h3>Food supply for institutions</h3><p className="muted">Product list, pack sizes, temperature requirements, delivery frequency and food-safety documentation needed.</p></div>
@@ -47,7 +48,7 @@ export default function HowWeWork() {
           <table className="clients">
             <tbody>
               {Object.values(team).map((p) => (
-                <tr key={p.name}><th scope="row">{p.handles}</th><td>{p.name}, {p.role}</td></tr>
+                <tr key={p.role}><th scope="row">{p.handles}</th><td>{p.role}: <a href={`mailto:${p.email}`}>{p.email}</a>, {p.phone}</td></tr>
               ))}
             </tbody>
           </table>

@@ -40,7 +40,7 @@ export default function EnquiryForm({ defaultType, defaultService }: { defaultTy
       <div className="notice notice-ok" role="status">
         <h3 style={{ color: "inherit" }}>Request sent</h3>
         <p style={{ margin: ".5rem 0 0" }}>
-          Your reference is <b>{ref}</b>. {owner.first} will reply, and a copy of your request is on its way to your
+          Your reference is <b>{ref}</b>. {owner.who[0].toUpperCase() + owner.who.slice(1)} will reply, and a copy of your request is on its way to your
           inbox.
         </p>
       </div>
@@ -60,13 +60,14 @@ export default function EnquiryForm({ defaultType, defaultService }: { defaultTy
         <div className="field">
           <label htmlFor="service">Service</label>
           <select id="service" name="service" defaultValue={defaultService}>
+            {!defaultService && <option value="">Choose a service</option>}
             {divisions.map((d) => <option key={d.slug} value={d.slug}>{d.short}</option>)}
             <option value="other">Something else</option>
           </select>
         </div>
       </div>
       <p className="small muted" style={{ margin: "-.3rem 0 0" }} aria-live="polite">
-        Goes to {owner.first}, {owner.role}.
+        Goes to {owner.who}.
       </p>
       <div className="form-row">
         <Field id="name" label="Your name" error={errors.name} autoComplete="name" required />
