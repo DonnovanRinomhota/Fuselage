@@ -32,8 +32,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
           <div><button className="btn btn-primary" type="submit">Sign in</button></div>
         </form>
         <p className="small muted" style={{ marginTop: "2rem" }}>
-          Preview build: sign in with the preview account the Spiritus team gave you. Individual accounts and company
-          invitations come with the full Sofala release.
+          Each person has their own account. Ask the Spiritus team to add or remove someone.
         </p>
         <p className="small"><Link href="/">Back to fuselage website</Link></p>
       </section>

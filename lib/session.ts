@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
+import { findAccount, type Role } from "./accounts-list";
 
 export const SESSION_COOKIE = "sofala_session";
 const MAX_AGE = 60 * 60 * 8; // 8 hours
@@ -12,7 +13,7 @@ function key() {
   return new TextEncoder().encode(s);
 }
 
-export type Session = { email: string; name: string; company: string; role: "owner" | "reviewer" | "member" };
+export type Session = { email: string; name: string; company: string; role: Role };
 
 export async function createSession(s: Session) {
   return new SignJWT(s).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime(`${MAX_AGE}s`).sign(key());
@@ -22,7 +23,11 @@ export async function readSession(token?: string): Promise<Session | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key());
-    return payload as unknown as Session;
+    const s = payload as unknown as Session;
+    // The account must still exist: removing it from PORTAL_USERS ends its sessions.
+    const account = findAccount(s.email || "");
+    if (!account) return null;
+    return { ...s, name: account.name, role: account.role, company: account.company };
   } catch {
     return null;
   }

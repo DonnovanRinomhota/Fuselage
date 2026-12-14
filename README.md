@@ -36,7 +36,14 @@ npm run dev                  # http://localhost:3000
 
 Without `RESEND_API_KEY`, emails are written to `.outbox/*.html` instead of being sent. Open them in a browser, or view every template at `/portal/emails`.
 
-Preview portal login: whatever `PORTAL_DEMO_EMAIL` / `PORTAL_DEMO_PASSWORD` are set to (defaults `demo@fuselage.co.zw` / `sofala-preview`). **Change the password before sharing a public preview link.**
+Portal sign-in uses **named accounts** only (no shared or default login). Accounts live in the `PORTAL_USERS` environment variable as scrypt password hashes:
+
+```bash
+node scripts/portal-user.mjs add --name "Full Name" --email person@example.com --role owner   # prints a one-time password
+node scripts/portal-user.mjs remove --email person@example.com                                # signs them out after redeploy
+```
+
+Paste the printed value into `PORTAL_USERS` on Vercel and redeploy. Never commit `portal-users.local.json`, passwords or client documents. Screening PDFs live in the private Blob store under `files/samples/` (see `scripts/upload-sample-docs.mjs`), not in this repo.
 
 ### Example: send a Sofala alert
 
@@ -66,7 +73,7 @@ curl -X POST https://<site>/api/sofala/notify \
 ## Before production
 
 - **Client sign-off.** Mako (19 Nov): don't build without talking to the client. This draft is for that conversation.
-- **Real Sofala accounts.** Replace `app/api/portal/login` with a proper auth provider (individual logins, company invitations and roles, per FR25), and store data in a database instead of `lib/sofala-sample.ts`.
+- **Sofala accounts in a database.** Named accounts exist (PORTAL_USERS). Next: move them, with company invitations and roles (FR25), into the database together with tender records (see docs/SOFALA.md).
 - **Notification settings** need saving (per user), plus quiet hours and a daily cap enforced in the agent before it calls `/api/sofala/notify`.
 - **Photos.** The division photos and leadership portraits are extracted from the company profile PDF. Confirm Fuselage owns them or supply originals.
 - **Rate limiting.** `/api/enquiry` has a light per-instance throttle plus a honeypot. Add a Vercel firewall rule for production.

@@ -48,7 +48,7 @@ export type Tender = {
   notes?: string;
   /** Spiritus bid / no-bid recommendation (proposal: "every relevant tender ... with a bid or no-bid recommendation"). */
   recommendation?: Recommendation;
-  /** Date Spiritus identified and screened it (YYYY-MM-DD). Drives the USD 2.50 screening fee. Absent for staff uploads. */
+  /** Date Spiritus identified and screened it (YYYY-MM-DD). Counts towards the monthly cap of 50 (USD 30/month subscription; no per-tender fee). Absent for staff uploads. */
   screenedOn?: string;
 };
 

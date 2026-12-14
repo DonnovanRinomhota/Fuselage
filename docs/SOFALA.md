@@ -48,4 +48,19 @@ Vercel Hobby crons run at most **once a day**. Options: Vercel Pro (cron any fre
 - [ ] Scheduled sweeps (Vercel cron) and de-duplication store
 - [ ] Filtering rules and location priority
 - [ ] Daily digest with PDFs
-- [ ] Individual user accounts
+- [x] Individual user accounts (named, env-based; move to the database with company invitations later)
+
+## Build plan (from Mako's review, 11 Dec)
+| Requirement | Plan |
+|---|---|
+| Structured persistent records | Database table `tenders` (one row per tender) + `tender_versions` (each change) + `notifications` (sent log). Replaces JSON files in Blob. Files stay in private storage. |
+| De-duplication | Unique key = source + tender reference (e.g. `praz-egp:ACZ-0593B-2026`). A re-listed or amended tender updates the same row and records a version. |
+| 50/month cap | Count of tenders **shared** with Fuselage in the calendar month (Africa/Harare time), enforced in the same database transaction that marks one shared. Over the cap: held and listed for next month, not dropped silently. |
+| Source | **Open question:** PRAZ e-GP has **no public API** (see above). Options: (a) ask PRAZ for an API or data feed; (b) a paid tender aggregator with an API, if Mako has one in mind; (c) read the public bulletin board politely (paced, identified, cached) until (a) or (b) exists. Mako's review says "no front-end scraping", so (c) needs his sign-off. |
+| 3–4 sweeps/day | Cloud Scheduler (GCP) or Vercel Pro cron; see `docs/HOSTING.md`. Each sweep is idempotent: safe to run twice. |
+| Filtering and ranking | Keep tenders matching Fuselage's PRAZ categories and scope; drop those over/under the budget band. Rank by geography: Norton/Harare → nearby (Mashonaland West/East/Central, Chegutu, Chitungwiza, Marondera) → rest of Zimbabwe. Distant provinces are ranked lower, never excluded. |
+| Daily digest | One email a day with the new matches, each with the screening PDF attached and a 25-word summary. "Verified": the summary is generated from the tender record, then checked by code that every number, date and entity name in it appears in the source; failures fall back to a plain template sentence. |
+| Idempotent, deadline-aware alerts | Every notification has a dedupe key (already supported by `/api/sofala/notify` via Resend idempotency) and is logged in `notifications`. Deadline reminders at 7 days, 48 hours and 24 hours before closing; none after the closing time or once a tender is no longer being pursued. |
+
+**Decisions needed before building:** the source (row above) and the hosting choice, which decides the database
+(Firestore on Firebase, or Neon Postgres on Vercel; Neon also works from GCP).

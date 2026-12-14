@@ -12,6 +12,25 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Portal report uses agreement terms: USD 30/month, up to 50 opportunities, 1.75% success fee
 - [x] Compliance reminders (daily cron) and tender uploads to the tenders inbox
 
+## Mako's code review (11 Dec 2026), status 14 Dec
+1. **Security**
+   - [x] README no longer contains any login. Code has no default or shared login: with `PORTAL_USERS` unset nobody can sign in.
+   - [x] Screening PDFs removed from the repo; served only to signed-in users from the private Blob store (`files/samples/`).
+   - [x] History scanned: no API keys, Blob tokens or `.env` files were ever committed. Exposed: the 3 screening PDFs and the
+         default preview password `sofala-preview` (no longer accepted by the code).
+   - [x] `private-docs/` purged from Git history and force-pushed (14 Dec; verified 0 commits on GitHub). Anyone with an older clone must re-clone.
+   - [ ] Make the GitHub repo **private** (Donnovan). Rewritten history still survives in old clones and forks.
+   - [ ] Vercel: set `PORTAL_USERS`, rotate `PORTAL_SESSION_SECRET` (ends every old session), delete `PORTAL_DEMO_EMAIL`/`PORTAL_DEMO_PASSWORD`.
+2. **Sofala**
+   - [x] Named accounts replace the shared login (`PORTAL_USERS`, scrypt hashes, `scripts/portal-user.mjs`). Removing an account ends its sessions.
+   - [ ] Database records, de-duplication, 50/month cap, sweeps, ranking, digest: plan and open questions in `docs/SOFALA.md`.
+3. **Report**
+   - [x] Already on USD 30/month for up to 50 and 1.75% success fee, no per-tender fee (pushed 11 Dec, commit 4cef90c).
+   - [ ] Only the 7 Dec **draft** agreement is on Slack. Check the three numbers against the **signed** copy (Ernest/Mako).
+4. **Website**
+   - [x] Five-service selector: shows only the chosen service and carries it into the one enquiry form (`?service=`).
+   - [x] Hosting cost/adapter check: `docs/HOSTING.md`.
+
 ## Call on 13 Dec 2026 (Mako, Ernest, Zirah, Jerome, Donnovan)
 Website changes applied:
 - [x] Positioning: "Unified procurement solutions" (Ernest); old "water, building materials and food" headline removed (Mako)
@@ -29,7 +48,7 @@ Waiting on:
 - [ ] Ernest: past client list (`pastClients` in `lib/site.ts`) and SEO/AEO keywords (`keywords` in `lib/site.ts`). Confirm Fuselage may name each client.
 - [ ] Zirah: new logo and brand identity, business cards, email signatures. Swap `public/img/logo.png` and colours in `app/globals.css` when ready.
 - [ ] Fuselage: real photos of their work (optional).
-- [ ] Donnovan: buy the domain; plan hosting with Jerome; share GCP access with Zirah.
+- [ ] Donnovan: buy the domain; plan hosting with Jerome (see `docs/HOSTING.md`); share GCP access with Zirah.
 - [ ] Jerome: security documentation (access management, data hosting) within 48h.
 
 ## Decisions needed before production (owner in brackets)

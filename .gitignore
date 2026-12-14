@@ -7,3 +7,7 @@ node_modules
 next-env.d.ts
 .vercel
 .data
+
+# Sofala accounts (password hashes) and any local copies of client documents
+portal-users.local.json
+private-docs/

@@ -1,12 +1,10 @@
 import { NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
 import { sessionFromRequest } from "@/lib/api-session";
 import { readFile } from "@/lib/store";
 
 export const runtime = "nodejs";
 
-/** Downloads for signed-in users only: ?p=<uploaded pathname> or ?doc=<bundled screening PDF>. */
+/** Downloads for signed-in users only: ?p=<uploaded pathname> or ?doc=<screening PDF for a demo tender, stored privately at files/samples/>. */
 export async function GET(req: Request) {
   if (!(await sessionFromRequest(req))) return NextResponse.json({ error: "Sign in to download." }, { status: 401 });
   const url = new URL(req.url);
@@ -18,7 +16,8 @@ export async function GET(req: Request) {
   let name = "document";
 
   if (doc && /^[\w.-]+\.pdf$/.test(doc)) {
-    data = await fs.readFile(path.join(process.cwd(), "private-docs", doc)).catch(() => null);
+    const f = await readFile(`files/samples/${doc}`);
+    if (f) data = f.data;
     name = doc;
   } else if (p) {
     const f = await readFile(p);
