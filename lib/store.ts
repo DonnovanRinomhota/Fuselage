@@ -63,7 +63,7 @@ export async function listUploadedTenders(): Promise<Tender[]> {
       return await Promise.all(
         blobs.map(async (blob) => {
           const record = await get(blob.pathname, { access: "private", useCache: false });
-          if (record.statusCode !== 200) throw new Error("Could not read tender record: " + blob.pathname);
+          if (!record || record.statusCode !== 200) throw new Error("Could not read tender record: " + blob.pathname);
           return JSON.parse(await new Response(record.stream).text()) as Tender;
         }),
       );
