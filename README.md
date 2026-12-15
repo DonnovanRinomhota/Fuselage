@@ -1,5 +1,7 @@
 # Fuselage Resources website + Sofala portal (draft v0.1)
 
+> **Working on this repo?** Check and update [`docs/WORKLOG.md`](docs/WORKLOG.md) (who is on what, and a line per push) so nobody duplicates work.
+
 Next.js 15 site for Fuselage Resources (Norton, Zimbabwe), built by Spiritus Agentic Solutions.
 **Status: draft for client review.** Content comes from the Fuselage company profile; nothing has been agreed with Webster yet.
 

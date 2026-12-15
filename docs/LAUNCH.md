@@ -58,7 +58,7 @@ Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured dat
 - [x] Map pin for 5686 Knowe, Norton in `company.geo` (from Jolo).
 - [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs`, only once verified (Mako). No placeholders.
 - [x] Search Console Domain property verified by DNS TXT at Porkbun, sitemap submitted, indexing requested for the 11 pages, imported into Bing Webmaster Tools (Donnovan, 15 Dec).
-      To give Mako access: Search Console → Settings → Users and permissions → Add user.
+      Mako added as a Search Console user (15 Dec).
 - [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
 - [x] Site email: `enquiries@fuselageresources.com` (forwards to Webster's Outlook); tenders contact `tenders@fuselageresources.com`.
 - Not built: a separate `/thank-you` page. The form confirms on the same page and sends `generate_lead` there instead.
@@ -123,7 +123,7 @@ See `docs/SOFALA.md`.
 - Production is on `www.fuselageresources.com`; Vercel remains live during migration. Target hosting is Firebase App Hosting (Blaze), with Firestore, private Cloud Storage, Cloud Scheduler, and Secret Manager. Set a billing alert before moving traffic.
 - PRAZ has no public API. Keep tender uploads manual until Fuselage obtains an authorized feed; do not automate public-page scraping. Use an approved licensed provider only if the API and cost are accepted. Full workflow and gates: `docs/SOFALA.md`.
 - This branch now records the verified Norton map pin, deduplicates amended tender uploads, blocks new records above 50 in the Harare calendar month, fails closed on Blob read errors, and documents the current 1,000-record/non-transactional quota limitation.
-- Remaining Mako inputs: GA4 Measurement ID or GA4 property access; Google Business Profile, LinkedIn and Facebook URLs (or confirmation no profiles exist). Search Console is verified (Donnovan, 15 Dec); add Mako as a user if he needs access.
+- Remaining Mako inputs: GA4 Measurement ID or GA4 property access; Google Business Profile, LinkedIn and Facebook URLs (or confirmation no profiles exist). Search Console is verified (Donnovan, 15 Dec) and Mako has access.
 - Remaining production work: GA4 ID activation; Firestore transactional quota migration before concurrent/automated sweeps; authorized tender source; Firebase project, billing and production secrets; fee terms confirmed against the signed agreement (8/11 Dec); production verification.
 
 - Portal pages (dashboard, tenders, tender detail, report) now load with a warning if uploaded records can't be read, instead of failing;
