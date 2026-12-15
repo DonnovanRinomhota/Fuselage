@@ -19,8 +19,8 @@ export const company = {
   region: "Mashonaland West",
   slogan: "One supplier. One process. Every essential.",
   whatsapp: "263773239084",
-  // To fill in (SEO pack section 0): pin for 5686 Knowe, Norton, and the company's public profiles.
-  geo: null as null | { lat: number; lng: number },
+  // Location pin for 5686 Knowe, shared by Ernest in #fuselage on 15 Dec 2026.
+  geo: { lat: -17.914083, lng: 30.654026 },
   sameAs: [] as string[], // Google Business Profile, LinkedIn, Facebook URLs (Mako)
   vision:
     "To be the leading and most trusted supplier of essential goods and services in our region, contributing to sustainable development and improved livelihoods.",
