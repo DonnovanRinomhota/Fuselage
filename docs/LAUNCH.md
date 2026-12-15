@@ -19,10 +19,9 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Resend account (drinomhota@spiritustec.com, separate from personal projects), domain verified (Ireland), DMARC `p=none` with reports to the Outlook inbox.
 - [x] Vercel: `RESEND_API_KEY`, `EMAIL_FROM=Fuselage Resources <enquiries@fuselageresources.com>`, `SITE_URL=https://www.fuselageresources.com`.
 - [x] Website on `www.fuselageresources.com`; the bare domain redirects to www (308). DNS at Porkbun: A `@` 216.198.79.1 and 64.29.17.1, CNAME `www` → Vercel.
-- [ ] **TEMPORARY routing:** `TENDERS_INBOX_EMAIL` and `ROUTE_TENDERS/QUOTES/ORDERS_EMAIL` all point to drinomhota@spiritustec.com for testing,
-      because nobody has confirmed `fuselageresources@outlook.com` exists or is read. Switch back once Fuselage confirms an inbox.
-      Recommended: Porkbun email forwarding (free, already on) for `enquiries@`, `tenders@`, `orders@fuselageresources.com` → Fuselage's real inbox,
-      then use those addresses in `lib/site.ts` (`company.email`, `team`) and the Vercel routing settings.
+- [x] Email chain tested end to end on the live site (15 Dec): auto-reply and team copy delivered, replies go to the right side.
+- [x] Routing: all website and Sofala emails go to `fuselageresources@outlook.com`, which Webster checks (confirmed by Jolo, 15 Dec).
+      Optional later: `enquiries@` / `tenders@` / `orders@fuselageresources.com` via Porkbun forwarding, if Fuselage wants addresses on its own domain.
 - [ ] Invite Mako to the Resend team (Settings → Team).
 
 ## SEO and AEO implementation pack (14 Dec 2026), status 15 Dec
@@ -44,7 +43,7 @@ Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured dat
 - [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs` (Mako).
 - [ ] Search Console (Domain property, verify by DNS TXT at Porkbun), submit `https://www.fuselageresources.com/sitemap.xml`, request indexing for the 11 pages. Then import into Bing Webmaster Tools.
 - [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
-- [ ] Site email: the pack wants an address on the site's own domain (`{{EMAIL}}`). Waiting on Fuselage (see Domain and email).
+- [x] Site email: `fuselageresources@outlook.com` (Webster). Can move to an address on the domain later.
 - Not built: a separate `/thank-you` page. The form confirms on the same page and sends `generate_lead` there instead.
 
 ## Mako's code review (11 Dec 2026), status 14 Dec
