@@ -12,15 +12,13 @@ const ROUTES: Record<string, string | undefined> = {
 };
 const FALLBACK = "fuselageresources@outlook.com";
 
-// Light per-instance throttle. Swap for Vercel firewall rate limiting in production.
+// Light per-instance throttle: at most 5 SENT requests per connection per 10 minutes.
+// Only requests that pass validation count, so someone fixing a field isn't locked out.
+// Swap for Vercel firewall rate limiting in production.
 const hits = new Map<string, number[]>();
-function throttled(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60_000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
-}
+const recentHits = (ip: string) => (hits.get(ip) || []).filter((t) => Date.now() - t < 10 * 60_000);
+const throttled = (ip: string) => recentHits(ip).length >= 5;
+const recordHit = (ip: string) => hits.set(ip, [...recentHits(ip), Date.now()]);
 
 const clean = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);
 
@@ -60,8 +58,9 @@ export async function POST(req: Request) {
   if (!e.name) errors.name = "Enter your name.";
   if (!isEmail(e.email)) errors.email = "Enter an email address like name@example.com.";
   if (e.phone.replace(/\D/g, "").length < 9) errors.phone = "Enter a phone or WhatsApp number, including the area code.";
-  if (e.message.length < 10) errors.message = "Describe what you need: items, quantities, or the tender number.";
+  if (e.message.length < 10) errors.message = "Add a little more detail (at least 10 characters): items, quantities, or the tender number.";
   if (Object.keys(errors).length) return NextResponse.json({ errors }, { status: 422 });
+  recordHit(ip);
 
   const routeTo = ROUTES[typeDef.owner] || FALLBACK;
   const internal = enquiryInternal(e);
