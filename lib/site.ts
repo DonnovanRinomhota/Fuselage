@@ -7,7 +7,9 @@ export const company = {
   summary:
     "Fuselage Resources is a procurement partner based in Norton, Zimbabwe. We source, quote and deliver what government entities, institutions, contractors, farmers and businesses need, from one point of contact.",
   phones: ["+263 773 239 084", "+263 712 821 973"],
-  email: "fuselageresources@outlook.com",
+  // Addresses on the domain forward to Webster's Outlook inbox (Porkbun email forwarding; Jolo, 15 Dec 2026).
+  email: "enquiries@fuselageresources.com",
+  tendersEmail: "tenders@fuselageresources.com",
   address: "5686 Knowe, Norton, Zimbabwe",
   // Facts from the SEO implementation pack (Spiritus, 14 Dec 2026), sourced from the Companies Office record.
   // Never publish directors' ID numbers or pages of the entity summary: only the entity number.
@@ -20,13 +22,18 @@ export const company = {
   slogan: "One supplier. One process. Every essential.",
   whatsapp: "263773239084",
   // To fill in (SEO pack section 0): pin for 5686 Knowe, Norton, and the company's public profiles.
-  geo: null as null | { lat: number; lng: number },
+  // Pin at the premises, from Jolo (15 Dec 2026).
+  geo: { lat: -17.914083, lng: 30.654026 } as null | { lat: number; lng: number },
   sameAs: [] as string[], // Google Business Profile, LinkedIn, Facebook URLs (Mako)
   vision:
     "To be the leading and most trusted supplier of essential goods and services in our region, contributing to sustainable development and improved livelihoods.",
   mission:
     "To deliver high-quality, affordable and reliable products and services, with a focus on customer satisfaction, innovation and community development.",
 };
+
+/** Google Maps link to the premises. */
+export const mapsHref = () =>
+  company.geo ? `https://www.google.com/maps/search/?api=1&query=${company.geo.lat},${company.geo.lng}` : "";
 
 /** WhatsApp chat link with a prefilled message. */
 export const whatsappHref = (topic = "") =>
@@ -50,9 +57,9 @@ export type TeamKey = "director" | "sales" | "operations";
 
 // Role-based contacts only: no names or photos on the public site (team decision, 13 Dec 2026).
 export const team: Record<TeamKey, { role: string; who: string; handles: string; email: string; phone: string }> = {
-  director: { role: "Director", who: "our Director", handles: "Tenders and partnerships", email: "fuselageresources@outlook.com", phone: "+263 773 239 084" },
-  sales: { role: "Sales & Marketing", who: "our sales team", handles: "Quotations and new accounts", email: "fuselageresources@outlook.com", phone: "+263 773 239 084" },
-  operations: { role: "Operations", who: "our operations team", handles: "Orders and deliveries", email: "fuselageresources@outlook.com", phone: "+263 712 821 973" },
+  director: { role: "Director", who: "our Director", handles: "Tenders and partnerships", email: "tenders@fuselageresources.com", phone: "+263 773 239 084" },
+  sales: { role: "Sales & Marketing", who: "our sales team", handles: "Quotations and new accounts", email: "enquiries@fuselageresources.com", phone: "+263 773 239 084" },
+  operations: { role: "Operations", who: "our operations team", handles: "Orders and deliveries", email: "enquiries@fuselageresources.com", phone: "+263 712 821 973" },
 };
 
 // Enquiry types and who handles them (profile, "Who to contact").

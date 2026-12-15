@@ -6,8 +6,8 @@ import { RecBadge, StateBadge } from "@/components/portal/TenderBits";
 
 export const metadata = { title: "Monthly report" };
 
-// Services agreement (draft shared 7 Dec 2026, clauses 3.2–3.6 and 4.1). No per-tender fee.
-// Check these three numbers against the SIGNED agreement before the first invoice.
+// Services agreement signed 8 Dec (SAS) / 11 Dec 2026 (Fuselage), clauses 3.2–3.6 and 4.1. No per-tender fee (3.4).
+// Subscription invoiced after month end, due on the 15th of the next month (8.2); success fee due within 90 days of award (4.4).
 const SUBSCRIPTION = 30; // USD per month, flat
 const MONTHLY_CAP = 50; // opportunities identified, screened, uploaded and shared per calendar month
 const SUCCESS_FEE = 0.0175; // 1.75% of contract value on contracts awarded from SAS opportunities

@@ -62,5 +62,9 @@ Vercel Hobby crons run at most **once a day**. Options: Vercel Pro (cron any fre
 | Daily digest | One email a day with the new matches, each with the screening PDF attached and a 25-word summary. "Verified": the summary is generated from the tender record, then checked by code that every number, date and entity name in it appears in the source; failures fall back to a plain template sentence. |
 | Idempotent, deadline-aware alerts | Every notification has a dedupe key (already supported by `/api/sofala/notify` via Resend idempotency) and is logged in `notifications`. Deadline reminders at 7 days, 48 hours and 24 hours before closing; none after the closing time or once a tender is no longer being pursued. |
 
-**Decisions needed before building:** the source (row above) and the hosting choice, which decides the database
-(Firestore on Firebase, or Neon Postgres on Vercel; Neon also works from GCP).
+**Decisions (Mako, 15 Dec 2026)**
+- **Source:** first request an **authorised PRAZ e-GP data feed**. A licensed provider only once one is selected and approved.
+  Until then, **manual imports** (staff add tenders in the portal). **Don't automate bulletin-board collection** without PRAZ permission or confirmed terms.
+- **Database:** Firestore on Firebase App Hosting, with private Cloud Storage and Cloud Scheduler (see `docs/HOSTING.md`), migrated through staging.
+- **Counting:** per the signed agreement (3.6), an opportunity counts when uploaded and notified; updates and re-shares don't count again.
+- Who builds it: to be agreed between Donnovan and Mako.
