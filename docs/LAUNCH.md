@@ -114,3 +114,12 @@ Waiting on:
 
 ## Sofala build (next)
 See `docs/SOFALA.md`.
+
+
+## Decisions and current status (15 Dec 2026)
+
+- Production is on `www.fuselageresources.com`; Vercel remains live during migration. Target hosting is Firebase App Hosting (Blaze), with Firestore, private Cloud Storage, Cloud Scheduler, and Secret Manager. Set a billing alert before moving traffic.
+- PRAZ has no public API. Keep tender uploads manual until Fuselage obtains an authorized feed; do not automate public-page scraping. Use an approved licensed provider only if the API and cost are accepted. Full workflow and gates: `docs/SOFALA.md`.
+- This branch now records the verified Norton map pin, deduplicates amended tender uploads, blocks new records above 50 in the Harare calendar month, fails closed on Blob read errors, and documents the current 1,000-record/non-transactional quota limitation.
+- Remaining Mako inputs: GA4 Measurement ID or GA4 property access; Google Business Profile, LinkedIn and Facebook URLs (or confirmation no profiles exist). Search Console DNS verification is still outstanding.
+- Remaining production work: GA4 ID activation; Firestore transactional quota migration before concurrent/automated sweeps; authorized tender source; Firebase project, billing and production secrets; confirm signed fee terms before billing; production verification.

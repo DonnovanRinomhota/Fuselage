@@ -47,36 +47,45 @@ export async function readFile(pathname: string): Promise<{ data: Buffer; conten
 export async function saveTender(t: Tender) {
   const body = JSON.stringify(t);
   if (usingBlob()) {
-    await put(`${RECORDS}${t.id}.json`, body, { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+    await put(RECORDS + t.id + ".json", body, { access: "private", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
   } else {
-    await saveFileLocal(`${RECORDS}${t.id}.json`, Buffer.from(body));
+    await saveFileLocal(RECORDS + t.id + ".json", Buffer.from(body));
   }
 }
 
+/**
+ * Read all tender records or throw. Callers enforcing the monthly cap must never treat a read error as an empty store.
+ */
 export async function listUploadedTenders(): Promise<Tender[]> {
   try {
     if (usingBlob()) {
       const { blobs } = await list({ prefix: RECORDS, limit: 1000 });
-      const out = await Promise.all(
-        blobs.map(async (b) => {
-          const r = await get(b.pathname, { access: "private", useCache: false }).catch(() => null);
-          if (!r || r.statusCode !== 200) return null;
-          return JSON.parse(await new Response(r.stream).text()) as Tender;
+      return await Promise.all(
+        blobs.map(async (blob) => {
+          const record = await get(blob.pathname, { access: "private", useCache: false });
+          if (record.statusCode !== 200) throw new Error("Could not read tender record: " + blob.pathname);
+          return JSON.parse(await new Response(record.stream).text()) as Tender;
         }),
       );
-      return out.filter((x): x is Tender => !!x);
     }
+
     const dir = safeLocal(RECORDS + "x").replace(/x$/, "");
-    const names = await fs.readdir(dir).catch(() => [] as string[]);
-    const out = await Promise.all(names.filter((n) => n.endsWith(".json")).map(async (n) => JSON.parse(await fs.readFile(path.join(dir, n), "utf8")) as Tender));
-    return out;
-  } catch (e) {
-    console.error("[store] listing uploaded tenders failed", e);
-    return [];
+    const names = await fs.readdir(dir).catch((error: NodeJS.ErrnoException) => {
+      if (error.code === "ENOENT") return [] as string[];
+      throw error;
+    });
+    return await Promise.all(
+      names
+        .filter((name) => name.endsWith(".json"))
+        .map(async (name) => JSON.parse(await fs.readFile(path.join(dir, name), "utf8")) as Tender),
+    );
+  } catch (error) {
+    console.error("[store] listing uploaded tenders failed", error);
+    throw error;
   }
 }
 
 export async function deleteTenderRecord(id: string) {
-  if (usingBlob()) await del(`${RECORDS}${id}.json`).catch(() => undefined);
-  else await fs.rm(safeLocal(`${RECORDS}${id}.json`)).catch(() => undefined);
+  if (usingBlob()) await del(RECORDS + id + ".json").catch(() => undefined);
+  else await fs.rm(safeLocal(RECORDS + id + ".json")).catch(() => undefined);
 }
