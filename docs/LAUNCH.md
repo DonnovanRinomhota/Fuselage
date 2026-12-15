@@ -35,8 +35,9 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Website on `www.fuselageresources.com`; the bare domain redirects to www (308). DNS at Porkbun: A `@` 216.198.79.1 and 64.29.17.1, CNAME `www` → Vercel.
 - [x] Email chain tested end to end on the live site (15 Dec): auto-reply and team copy delivered, replies go to the right side.
 - [x] Routing: all website and Sofala emails reach `fuselageresources@outlook.com`, which Webster checks (confirmed by Jolo, 15 Dec).
-- [ ] Switch to `enquiries@` (quotations, accounts, orders) and `tenders@` (tenders, tender uploads, compliance reminders), both forwarding to Outlook:
-      1) create the two forwards in Porkbun, 2) test both, 3) deploy the site update that shows them, 4) point the Vercel routing settings at them.
+- [x] Switched to `enquiries@` (quotations, accounts, orders) and `tenders@` (tenders, tender uploads, compliance reminders), both forwarding to Outlook
+      via Porkbun (15 Dec). Vercel routing settings point at them; the direct Outlook address stays as the code fallback.
+      Porkbun's unused hosted-mail free trial expires 30 Dec; leave it unconfigured.
 - [ ] Invite Mako to the Resend team (Settings → Team).
 
 ## SEO and AEO implementation pack (14 Dec 2026), status 15 Dec
@@ -56,9 +57,10 @@ Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured dat
 - [ ] `NEXT_PUBLIC_GA4_ID`: off by Mako's decision until he sends the ID. Then set on Vercel and redeploy; mark `generate_lead` and `whatsapp_click` as key events.
 - [x] Map pin for 5686 Knowe, Norton in `company.geo` (from Jolo).
 - [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs`, only once verified (Mako). No placeholders.
-- [ ] Search Console (Domain property, verify by DNS TXT at Porkbun), submit `https://www.fuselageresources.com/sitemap.xml`, request indexing for the 11 pages. Then import into Bing Webmaster Tools.
+- [x] Search Console Domain property verified by DNS TXT at Porkbun, sitemap submitted, indexing requested for the 11 pages, imported into Bing Webmaster Tools (Donnovan, 15 Dec).
+      To give Mako access: Search Console → Settings → Users and permissions → Add user.
 - [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
-- [x] Site email: `fuselageresources@outlook.com` (Webster). Can move to an address on the domain later.
+- [x] Site email: `enquiries@fuselageresources.com` (forwards to Webster's Outlook); tenders contact `tenders@fuselageresources.com`.
 - Not built: a separate `/thank-you` page. The form confirms on the same page and sends `generate_lead` there instead.
 
 ## Mako's code review (11 Dec 2026), status 14 Dec
@@ -107,7 +109,7 @@ Waiting on:
    - Cloudflare Workers free plan (commercial use allowed) via the OpenNext adapter; Blob storage → Cloudflare R2.
    - One Spiritus Vercel Pro seat (USD 20/month) shared across clients.
 3. **Email sending** (Spiritus) — Resend account + verified sending domain (depends on 1), then set `RESEND_API_KEY` and `EMAIL_FROM`.
-4. **Company tenders inbox** (Fuselage) — confirm the address; set `TENDERS_INBOX_EMAIL`.
+4. ~~**Company tenders inbox**~~ Done: `tenders@fuselageresources.com` → Webster's Outlook (15 Dec).
 5. **Website content approver** (Fuselage) — approve contact details, service area, hours, claims, photos and consent for staff photos.
 6. **Privacy reviewer** (Fuselage) — approve `/privacy`: data roles, the 2-year retention period, processors.
 7. **Sofala access** (Fuselage) — name the authorised approver and three individual users; agree tender sources, required fields, alert recipients and the portal start date. Individual logins are issued only when the real workflow is live.
@@ -121,5 +123,9 @@ See `docs/SOFALA.md`.
 - Production is on `www.fuselageresources.com`; Vercel remains live during migration. Target hosting is Firebase App Hosting (Blaze), with Firestore, private Cloud Storage, Cloud Scheduler, and Secret Manager. Set a billing alert before moving traffic.
 - PRAZ has no public API. Keep tender uploads manual until Fuselage obtains an authorized feed; do not automate public-page scraping. Use an approved licensed provider only if the API and cost are accepted. Full workflow and gates: `docs/SOFALA.md`.
 - This branch now records the verified Norton map pin, deduplicates amended tender uploads, blocks new records above 50 in the Harare calendar month, fails closed on Blob read errors, and documents the current 1,000-record/non-transactional quota limitation.
-- Remaining Mako inputs: GA4 Measurement ID or GA4 property access; Google Business Profile, LinkedIn and Facebook URLs (or confirmation no profiles exist). Search Console DNS verification is still outstanding.
-- Remaining production work: GA4 ID activation; Firestore transactional quota migration before concurrent/automated sweeps; authorized tender source; Firebase project, billing and production secrets; confirm signed fee terms before billing; production verification.
+- Remaining Mako inputs: GA4 Measurement ID or GA4 property access; Google Business Profile, LinkedIn and Facebook URLs (or confirmation no profiles exist). Search Console is verified (Donnovan, 15 Dec); add Mako as a user if he needs access.
+- Remaining production work: GA4 ID activation; Firestore transactional quota migration before concurrent/automated sweeps; authorized tender source; Firebase project, billing and production secrets; fee terms confirmed against the signed agreement (8/11 Dec); production verification.
+
+- Portal pages (dashboard, tenders, tender detail, report) now load with a warning if uploaded records can't be read, instead of failing;
+  uploads stay fail-closed for the monthly cap (`lib/tenders.ts` `loadTenders`). Report warns not to invoice from incomplete counts.
+- Merge rule: only merge a pull request once its Vercel preview is Ready. PR #1 was merged with a failing build on 15 Dec; fixed by f409123.

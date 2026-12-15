@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { closesIn, fmtClose, stateLabel } from "@/lib/sofala-sample";
-import { allTenders } from "@/lib/tenders";
+import { loadTenders, READ_ERROR_NOTICE } from "@/lib/tenders";
 import { Due, RecBadge, StateBadge } from "@/components/portal/TenderBits";
 
 export const metadata = { title: "Tenders" };
@@ -14,7 +14,7 @@ export default async function Tenders({ searchParams }: { searchParams: Promise<
   const showClosed = sp.closed === "1";
   const advice = sp.advice || "";
 
-  const tenders = await allTenders();
+  const { tenders, readError } = await loadTenders();
   const categories = [...new Set(tenders.map((t) => t.category))].sort();
   let rows = tenders.filter((t) => {
     if (scope === "profile" && !t.inProfile) return false;
@@ -32,6 +32,7 @@ export default async function Tenders({ searchParams }: { searchParams: Promise<
   return (
     <>
       <div className="page-actions"><h1>Tenders</h1><Link href="/portal/tenders/new" className="btn btn-primary">Upload a tender</Link></div>
+      {readError && <p className="notice notice-err" role="alert" style={{ margin: "1rem 0" }}>{READ_ERROR_NOTICE}</p>}
       <div className="tabs" role="navigation" aria-label="Scope">
         <Link href="/portal/tenders" aria-current={scope === "profile" ? "page" : undefined}>Recommended for Fuselage</Link>
         <Link href="/portal/tenders?scope=all&closed=1" aria-current={scope === "all" ? "page" : undefined}>Explore all categories</Link>

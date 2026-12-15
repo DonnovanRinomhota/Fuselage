@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PrintButton from "@/components/portal/PrintButton";
-import { allTenders } from "@/lib/tenders";
+import { loadTenders, READ_ERROR_NOTICE } from "@/lib/tenders";
 import { recLabel } from "@/lib/sofala-sample";
 import { RecBadge, StateBadge } from "@/components/portal/TenderBits";
 
@@ -17,7 +17,7 @@ const usd = (n: number) => `USD ${n.toLocaleString("en-US", { minimumFractionDig
 
 export default async function Report({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
-  const tenders = await allTenders();
+  const { tenders, readError } = await loadTenders();
   const months = [...new Set(tenders.map((t) => t.screenedOn?.slice(0, 7)).filter(Boolean) as string[])].sort().reverse();
   const month = sp.month && /^\d{4}-\d{2}$/.test(sp.month) ? sp.month : months[0] ?? new Date().toISOString().slice(0, 7);
 
@@ -41,6 +41,7 @@ export default async function Report({ searchParams }: { searchParams: Promise<R
       </div>
 
       <h1 style={{ marginTop: "1rem" }}>Monthly report: {monthName(month)}</h1>
+      {readError && <p className="notice notice-err" role="alert" style={{ margin: "1rem 0" }}>{READ_ERROR_NOTICE} Counts below may be too low: don't invoice from this report until it loads fully.</p>}
       <p className="muted" style={{ marginTop: ".4rem" }}>Spiritus Agentic Solutions for Fuselage Resources</p>
 
       <div className="today">

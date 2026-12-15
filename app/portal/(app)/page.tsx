@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/portal-session";
 import { closesIn, fmtClose, sampleInbox } from "@/lib/sofala-sample";
-import { allTenders } from "@/lib/tenders";
+import { loadTenders, READ_ERROR_NOTICE } from "@/lib/tenders";
 import { certs, daysLeft } from "@/lib/compliance";
 import { RecBadge } from "@/components/portal/TenderBits";
 import { Due, StateBadge } from "@/components/portal/TenderBits";
@@ -10,7 +10,7 @@ export const metadata = { title: "Today" };
 
 export default async function Today() {
   const s = await requireSession();
-  const tenders = await allTenders();
+  const { tenders, readError } = await loadTenders();
   const open = tenders.filter((t) => !closesIn(t.closes).past);
   const newMatches = open.filter((t) => t.state === "new" && t.inProfile);
   const uploadedToday = tenders.filter((t) => t.uploadedAt && Date.now() - +new Date(t.uploadedAt) < 86_400_000).length;
@@ -30,6 +30,7 @@ export default async function Today() {
   return (
     <>
       <h1>Today</h1>
+      {readError && <p className="notice notice-err" role="alert" style={{ margin: "1rem 0" }}>{READ_ERROR_NOTICE}</p>}
       <div className="page-actions"><p className="muted" style={{ marginTop: ".4rem", marginBottom: 0 }}>Signed in as {s.name}. {open.length} open tenders{uploadedToday ? `, ${uploadedToday} uploaded today` : ""}.</p><Link href="/portal/tenders/new" className="btn btn-primary">Upload a tender</Link></div>
       <div className="today">
         {tiles.map((t) => (
