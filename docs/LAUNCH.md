@@ -39,7 +39,7 @@ Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured dat
 - [x] PRAZ number and 5 category codes on `/procurement`, kept in `praz` in `lib/site.ts` (`validUntil` to update yearly). Compliance tracker now has all 5 codes.
 - [ ] **PRAZ certificates expire 31 Dec 2026.** Fuselage must renew; then update `praz.validUntil` in `lib/site.ts` and the dates in `lib/compliance.ts`.
 - [ ] `NEXT_PUBLIC_GA4_ID` from Mako → set on Vercel and redeploy (privacy notice switches its wording automatically). Mark `generate_lead` and `whatsapp_click` as key events.
-- [ ] Map pin for 5686 Knowe, Norton → `company.geo` in `lib/site.ts` (Donnovan).
+- [x] Map pin for 5686 Knowe, Norton → `company.geo` in `lib/site.ts` (coordinates shared by Ernest in #fuselage, 15 Dec).
 - [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs` (Mako).
 - [ ] Search Console (Domain property, verify by DNS TXT at Porkbun), submit `https://www.fuselageresources.com/sitemap.xml`, request indexing for the 11 pages. Then import into Bing Webmaster Tools.
 - [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
