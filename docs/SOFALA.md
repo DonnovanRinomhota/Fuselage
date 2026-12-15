@@ -48,3 +48,7 @@ For each eligible tender, retain the source record and explain the category, bud
 - Firestore migration and transactional quota enforcement.
 - Confirm the signed agreement against the USD 30/month, 50-opportunity and 1.75% terms before billing begins.
 - Complete end-to-end production verification before enabling sweeps or describing automated discovery as live.
+
+
+## Agreement basis
+The supplied 8 December agreement draft matches the USD 30/month subscription, 50 opportunities per calendar month (counted after upload and notification; amendments/re-shares do not count twice), and 1.75% success fee. The draft has blank commencement and signature details; verify these terms against the executed copy before billing.
