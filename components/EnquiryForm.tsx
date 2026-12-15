@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { divisions, enquiryTypes, team, type EnquiryType } from "@/lib/site";
+import { track } from "./Analytics";
+import { divisionOf } from "@/lib/seo";
 
 type Errors = Partial<Record<"name" | "email" | "phone" | "message" | "form", string>>;
 
@@ -29,6 +31,7 @@ export default function EnquiryForm({ defaultType, defaultService }: { defaultTy
       }
       setRef(json.reference);
       setStatus("sent");
+      track("generate_lead", { division: divisionOf(String(data.service || "")), enquiry_type: String(data.type || "") });
     } catch {
       setErrors({ form: "Your request wasn't sent because the connection dropped. Try again, or call us." });
       setStatus("idle");

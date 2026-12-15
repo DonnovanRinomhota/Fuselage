@@ -7,7 +7,8 @@ export const certs: Cert[] = [
   { name: "PRAZ supplier registration: construction materials", issuer: "PRAZ", code: "GC007", expires: "2026-12-31" },
   { name: "PRAZ supplier registration: provisions and groceries", issuer: "PRAZ", code: "GG003", expires: "2026-12-31" },
   { name: "PRAZ supplier registration: meat products", issuer: "PRAZ", code: "GB003", expires: "2026-12-31" },
-  { name: "PRAZ supplier registration: 2 further categories", issuer: "PRAZ", expires: "2026-12-31", note: "Codes are in the document pack index (00 – INDEX)" },
+  { name: "PRAZ supplier registration: borehole drilling", issuer: "PRAZ", code: "SB003", expires: "2026-12-31" },
+  { name: "PRAZ supplier registration: fresh produce", issuer: "PRAZ", code: "GV002", expires: "2026-12-31" },
   { name: "Tax clearance (ITF263)", issuer: "ZIMRA", expires: "2026-12-31" },
   { name: "NSSA compliance certificate", issuer: "NSSA", expires: "2026-12-31" },
 ];

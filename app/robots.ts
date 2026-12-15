@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const base = (
-  process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
-).replace(/\/$/, "");
+import { siteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  const base = siteUrl();
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/portal", "/api/"] }],
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/portal", "/api/"] },
+      // Answer-engine crawlers: allowed so AI assistants can read and cite the site (SEO pack section 1).
+      { userAgent: ["OAI-SearchBot", "PerplexityBot"], allow: "/", disallow: ["/portal", "/api/"] },
+    ],
     sitemap: `${base}/sitemap.xml`,
     host: base,
   };

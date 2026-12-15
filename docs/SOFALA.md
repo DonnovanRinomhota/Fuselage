@@ -27,7 +27,7 @@ There is **no public JSON API**. The data is on server-rendered pages that are s
   Class of Procurement (Goods/Works/Services), Funding Source, **Delivery/Project Location**, Required Supplier Categories,
   **Delivery Period**, Procuring Entity (+ address), lots (Item No., UNSPSC, Lot Name, Description, Quantity, Unit),
   Schedule of activity (Published/Closing/Last updated), Documents (Preview), Bid Form Fee, Tender Addendums, Number of Downloads.
-- **Filtering:** match on supplier category codes (Fuselage: GC007, GG003, GB003 + 2 to confirm), then fetch detail pages
+- **Filtering:** match on supplier category codes (Fuselage, PRAZ supplier PR2534168516: SB003 borehole drilling, GC007 construction materials, GB003 butchery, GV002 fresh produce, GG003 groceries), then fetch detail pages
   only for matches (budget, location, quantities). ~34 list requests + a few detail requests per sweep.
 - **TLS gotcha:** the server sends an incomplete certificate chain (missing *Sectigo Public Server Authentication CA DV R36*).
   Browsers cope; Node and curl don't. **Do not disable certificate checks.** Use the bundled intermediate

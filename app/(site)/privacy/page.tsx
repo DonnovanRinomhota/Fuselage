@@ -1,8 +1,11 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { company } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy notice" };
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("/privacy", "Privacy Notice | Fuselage Resources", "How Fuselage Resources uses the details you send through this website, who sees them, how long we keep them and your rights.");
+
+const analyticsOn = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA4_ID || "");
 
 // DRAFT for approval by Fuselage's privacy reviewer (see docs/LAUNCH.md). Retention period and processor list to confirm.
 export default function Privacy() {
@@ -35,7 +38,11 @@ export default function Privacy() {
           <p>You can ask to see the details we hold about you, correct them, or ask us to delete them, by emailing <a href={`mailto:${company.email}`}>{company.email}</a>. If you&apos;re unhappy with how we handle your details you can complain to the Data Protection Authority (POTRAZ) under the Cyber and Data Protection Act [Chapter 12:07].</p>
 
           <h2 style={{ fontSize: "1.4rem" }}>Cookies</h2>
-          <p>This website doesn&apos;t use advertising or analytics cookies. The only cookie is a sign-in cookie for our staff portal, which is needed for it to work and isn&apos;t set when you browse the public pages.</p>
+          {analyticsOn ? (
+            <p>We use Google Analytics to count visits and see which pages and buttons are used (for example quote requests, WhatsApp, phone and email links). It sets cookies and receives your approximate location and device type, but not the details you type into the request form. We don&apos;t use advertising cookies. Our staff portal also uses a sign-in cookie, which isn&apos;t set when you browse the public pages.</p>
+          ) : (
+            <p>This website doesn&apos;t use advertising or analytics cookies. The only cookie is a sign-in cookie for our staff portal, which is needed for it to work and isn&apos;t set when you browse the public pages.</p>
+          )}
 
           <p className="small muted">Last updated December 2026.</p>
           <p><Link href="/contact" className="btn btn-primary">Send a request</Link></p>

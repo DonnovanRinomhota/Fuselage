@@ -9,10 +9,41 @@ export const company = {
   phones: ["+263 773 239 084", "+263 712 821 973"],
   email: "fuselageresources@outlook.com",
   address: "5686 Knowe, Norton, Zimbabwe",
+  // Facts from the SEO implementation pack (Spiritus, 14 Dec 2026), sourced from the Companies Office record.
+  // Never publish directors' ID numbers or pages of the entity summary: only the entity number.
+  legalName: "Fuselage Resources (Private) Limited",
+  foundingDate: "2025-04-30",
+  entityNumber: "41556A0642025",
+  streetAddress: "5686 Knowe",
+  locality: "Norton",
+  region: "Mashonaland West",
+  slogan: "One supplier. One process. Every essential.",
+  whatsapp: "263773239084",
+  // To fill in (SEO pack section 0): pin for 5686 Knowe, Norton, and the company's public profiles.
+  geo: null as null | { lat: number; lng: number },
+  sameAs: [] as string[], // Google Business Profile, LinkedIn, Facebook URLs (Mako)
   vision:
     "To be the leading and most trusted supplier of essential goods and services in our region, contributing to sustainable development and improved livelihoods.",
   mission:
     "To deliver high-quality, affordable and reliable products and services, with a focus on customer satisfaction, innovation and community development.",
+};
+
+/** WhatsApp chat link with a prefilled message. */
+export const whatsappHref = (topic = "") =>
+  `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello Fuselage, I'd like a quote for ${topic || "..."}`)}`;
+
+// PRAZ supplier registration. Certificates run to 31 Dec each year: update validUntil (and any category changes)
+// when the new certificates arrive. Shown on /procurement and used in the tender answer.
+export const praz = {
+  supplierNumber: "PR2534168516",
+  validUntil: "2026-12-31",
+  categories: [
+    { code: "SB003", name: "Borehole drilling" },
+    { code: "GC007", name: "Construction materials" },
+    { code: "GB003", name: "Butchery" },
+    { code: "GV002", name: "Fresh produce" },
+    { code: "GG003", name: "Groceries" },
+  ],
 };
 
 export type TeamKey = "director" | "sales" | "operations";
@@ -138,11 +169,156 @@ export const divisions: Division[] = [
 ];
 
 export const clientGroups = [
-  { name: "Government entities", who: "Ministries, departments and local authorities" },
-  { name: "Institutions", who: "Schools, hospitals, churches, NGOs and corporates" },
-  { name: "Contractors & construction", who: "Infrastructure, road and building projects" },
-  { name: "Agricultural sector", who: "Farmers, co-operatives and agribusinesses" },
-  { name: "Private individuals", who: "Households, farmers and entrepreneurs" },
+  { name: "Government entities", who: "Ministries, departments and local authorities", href: "/sectors/government-and-councils" },
+  { name: "Institutions", who: "Schools, hospitals, churches, NGOs and corporates", href: "/sectors/schools-and-hospitals" },
+  { name: "Contractors & construction", who: "Infrastructure, road and building projects", href: "/sectors/contractors" },
+  { name: "Agricultural sector", who: "Farmers, co-operatives and agribusinesses", href: "/sectors/farms" },
+  { name: "Private individuals", who: "Households, farmers and entrepreneurs", href: "" },
+];
+
+export type Faq = { q: string; a: string };
+
+/**
+ * The three supply pages (SEO pack structure). Food combines butchery, fresh produce and groceries.
+ * `services` lists the division slugs shown on each page; anchors on the food page use the same slugs.
+ */
+export type SupplyPage = {
+  path: string;
+  key: "water" | "construction" | "food";
+  nav: string;
+  title: string;
+  h1: string;
+  description: string;
+  lede: string;
+  services: string[];
+  schemaName: string;
+  schemaType: string;
+  audience: string;
+  faqs: Faq[];
+};
+
+export const supplyPages: SupplyPage[] = [
+  {
+    path: "/borehole-drilling",
+    key: "water",
+    nav: "Borehole drilling & water",
+    title: "Borehole Drilling in Norton & Harare | Fuselage Resources",
+    h1: "Borehole drilling, pumps and storage, permits handled first",
+    description: "Borehole siting, drilling, pumps and storage tanks in Norton, Harare and beyond, with permits confirmed before work starts. Request a borehole quote.",
+    lede: "Siting, drilling, pumps, storage tanks and reticulation for farms, schools, hospitals, councils, businesses and homes.",
+    services: ["borehole-drilling"],
+    schemaName: "Borehole drilling and water solutions",
+    schemaType: "Borehole siting, casing, drilling, pump installation, water storage and reticulation",
+    audience: "Farms, schools, hospitals, local authorities, developers",
+    faqs: [
+      { q: "Do I need a permit to drill a borehole in Zimbabwe?", a: "Yes. The Water Act requires written Authority to Drill from the sub-catchment council before drilling, and an abstraction permit for most non-domestic water use. Fuselage Resources confirms the site assessment, permits and testing with you before work starts." },
+      { q: "What do I need to send for a borehole quote?", a: "Your site location, how the water will be used and the storage you need. Fuselage Resources confirms the site assessment, permits and testing before quoting the work." },
+    ],
+  },
+  {
+    path: "/construction-materials",
+    key: "construction",
+    nav: "Construction & road materials",
+    title: "Sand, Cement & Road Materials Supply | Fuselage Resources",
+    h1: "Construction and road materials, to your spec and site",
+    description: "River and pit sand, cement, bricks, culvert pipes, bitumen and Stable 60, delivered to your site and specification from Norton. Request a materials quote.",
+    lede: "From small developments to civil works and road construction, supplied to your specifications, quantities, site and schedule.",
+    services: ["construction-materials"],
+    schemaName: "Construction and road materials supply",
+    schemaType: "River and pit sand, cement, bricks, timber, roofing, culvert pipes, catmix, Stable 60, bitumen",
+    audience: "Councils, road and building contractors, developers, hardware resellers",
+    faqs: [],
+  },
+  {
+    path: "/institutional-food-supply",
+    key: "food",
+    nav: "Institutional food supply",
+    title: "Bulk Meat, Produce & Groceries for Institutions | Fuselage",
+    h1: "Meat from our own butchery, produce and provisions in bulk",
+    description: "Meat from our own butchery, fresh produce and groceries in bulk for schools, hospitals and caterers, with cold-chain delivery. Request a supply quote.",
+    lede: "One supplier for the kitchen: meat from our own butchery, fresh fruit and vegetables, and groceries and provisions, delivered together.",
+    services: ["butchery", "fresh-produce", "groceries"],
+    schemaName: "Institutional food supply",
+    schemaType: "Beef, pork, chicken, lamb, goat and processed meat from own butchery; fresh produce; groceries and provisions",
+    audience: "Schools, hospitals, caterers, hotels, institutions",
+    faqs: [
+      { q: "Can Fuselage Resources supply meat to schools and hospitals?", a: "Yes, from its own butchery, chilled or frozen through its cold chain. Product, temperature, packaging, delivery frequency and food-safety documents are agreed before the first delivery." },
+    ],
+  },
+];
+
+/** Where each of the five services lives on the site. */
+export function serviceHref(slug: string) {
+  const page = supplyPages.find((p) => p.services.includes(slug));
+  if (!page) return "/#services";
+  return page.services.length > 1 ? `${page.path}#${slug}` : page.path;
+}
+
+export type Sector = {
+  slug: string;
+  name: string;
+  title: string;
+  h1: string;
+  description: string;
+  lede: string;
+  needs: { page: SupplyPage["key"]; text: string }[];
+  note?: string;
+};
+
+export const sectors: Sector[] = [
+  {
+    slug: "government-and-councils",
+    name: "Government and councils",
+    title: "Supply for Councils & Government in Zimbabwe | Fuselage",
+    h1: "Everything councils and ministries procure, from one supplier",
+    description: "Road materials, boreholes and provisions for ministries and councils, from one PRAZ-registered supplier with phased delivery. Request a quote.",
+    lede: "Ministries, departments and local authorities buy road materials, boreholes and provisions through tenders and framework agreements. We quote against your schedule and deliver in phases.",
+    needs: [
+      { page: "construction", text: "Stable 60, bitumen, culvert pipes, sand, cement and bricks for roads and public works." },
+      { page: "water", text: "Boreholes, pumps, storage tanks and reticulation for communities, clinics and offices." },
+      { page: "food", text: "Meat, fresh produce and groceries for institutions and events." },
+    ],
+    note: "We are PRAZ-registered in five categories and work alongside procurement teams on tender requirements.",
+  },
+  {
+    slug: "schools-and-hospitals",
+    name: "Schools and hospitals",
+    title: "Supply for Schools & Hospitals in Zimbabwe | Fuselage",
+    h1: "Everything schools and hospitals procure, from one supplier",
+    description: "Boreholes, building materials, meat, produce and groceries for schools and hospitals in Zimbabwe, from one PRAZ-registered supplier. Request a quote.",
+    lede: "Kitchens, wards, hostels and buildings all need supplying. One order, one contact and one delivery plan instead of several suppliers.",
+    needs: [
+      { page: "food", text: "Meat from our own butchery, fresh produce and groceries, with temperature, packaging and delivery days agreed in advance." },
+      { page: "water", text: "Boreholes, pumps and storage tanks for a reliable water supply." },
+      { page: "construction", text: "Cement, bricks, sand, timber and roofing for maintenance and new buildings." },
+    ],
+  },
+  {
+    slug: "contractors",
+    name: "Contractors",
+    title: "Supply for Road & Building Contractors | Fuselage",
+    h1: "Materials for road and building contractors, on schedule",
+    description: "Sand, cement, bricks, culverts, bitumen and Stable 60 for road and building contractors, delivered on your schedule from Norton. Request a quote.",
+    lede: "Send your bill of quantities and programme. We confirm grades and brands, quote, and deliver to site in the phases your works need.",
+    needs: [
+      { page: "construction", text: "River and pit sand, cement, bricks, timber, roofing, culvert pipes, catmix, Stable 60 and bitumen." },
+      { page: "water", text: "Bulk water supply and boreholes for site and camp needs." },
+      { page: "food", text: "Provisions for site camps and crews." },
+    ],
+  },
+  {
+    slug: "farms",
+    name: "Farms and agribusiness",
+    title: "Boreholes & Supplies for Farms in Zimbabwe | Fuselage",
+    h1: "Water and building supply for farms and agribusiness",
+    description: "Borehole drilling, pumps, water tanks and building materials for farms and agribusiness across Zimbabwe, from one supplier in Norton. Request a quote.",
+    lede: "Water first: siting, drilling, pumps and storage, with permits confirmed before work starts. Then the materials for sheds, housing and storage.",
+    needs: [
+      { page: "water", text: "Borehole drilling, pump installation and maintenance, storage tanks and reticulation." },
+      { page: "construction", text: "Cement, bricks, sand, timber and roofing for farm buildings." },
+      { page: "food", text: "Groceries and provisions for farm workers." },
+    ],
+  },
 ];
 
 export const process = [

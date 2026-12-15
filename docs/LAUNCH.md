@@ -12,6 +12,41 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Portal report uses agreement terms: USD 30/month, up to 50 opportunities, 1.75% success fee
 - [x] Compliance reminders (daily cron) and tender uploads to the tenders inbox
 
+## Domain and email (15 Dec 2026)
+- [x] Domain **fuselageresources.com** bought (Porkbun, Donnovan's account; registrant Fuselage Resources). `fuselage.com` was taken.
+      **To do:** push it to a Spiritus/Fuselage Porkbun account later (Domain → Details → Push Domain; needs ID verification).
+- [ ] `.co.zw`: Fuselage must apply via a local ZISPA registrar with a signed letter on letterhead (Jolo, asked on Slack 15 Dec). Point it at the same site when it arrives.
+- [x] Resend account (drinomhota@spiritustec.com, separate from personal projects), domain verified (Ireland), DMARC `p=none` with reports to the Outlook inbox.
+- [x] Vercel: `RESEND_API_KEY`, `EMAIL_FROM=Fuselage Resources <enquiries@fuselageresources.com>`, `SITE_URL=https://www.fuselageresources.com`.
+- [x] Website on `www.fuselageresources.com`; the bare domain redirects to www (308). DNS at Porkbun: A `@` 216.198.79.1 and 64.29.17.1, CNAME `www` → Vercel.
+- [ ] **TEMPORARY routing:** `TENDERS_INBOX_EMAIL` and `ROUTE_TENDERS/QUOTES/ORDERS_EMAIL` all point to drinomhota@spiritustec.com for testing,
+      because nobody has confirmed `fuselageresources@outlook.com` exists or is read. Switch back once Fuselage confirms an inbox.
+      Recommended: Porkbun email forwarding (free, already on) for `enquiries@`, `tenders@`, `orders@fuselageresources.com` → Fuselage's real inbox,
+      then use those addresses in `lib/site.ts` (`company.email`, `team`) and the Vercel routing settings.
+- [ ] Invite Mako to the Resend team (Settings → Team).
+
+## SEO and AEO implementation pack (14 Dec 2026), status 15 Dec
+Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured data; use the pack's homepage headline; full page structure; analytics built but off.
+- [x] 11 indexable pages: `/`, `/procurement`, `/borehole-drilling`, `/construction-materials`, `/institutional-food-supply` (butchery, produce and groceries combined), 4 `/sectors/*`, `/about`, `/contact`.
+- [x] Old addresses redirect permanently: `/how-we-work` → `/procurement`, `/services/*` → new pages.
+- [x] Titles, H1s and meta descriptions from the pack (all titles ≤ 60, descriptions ≤ 155 characters); self-referencing canonical on every page.
+- [x] One canonical host (www), no trailing slashes (`/about/` redirects to `/about`).
+- [x] Site-wide LocalBusiness + WebSite JSON-LD (legal name, founding date, entity and PRAZ numbers, Mashonaland West). No `founder`/`employee` (no names decision).
+- [x] Service JSON-LD on the three supply pages; FAQPage JSON-LD built from the same text as the visible questions.
+- [x] "Also from Fuselage" links on supply pages; sector pages link to each supply page.
+- [x] `robots.txt` allows OAI-SearchBot and PerplexityBot; `/portal` and `/api` blocked. Sitemap lists the 11 pages, updated each deploy.
+- [x] WhatsApp links (prefilled) on supply pages, procurement, sectors and footer.
+- [x] GA4 events coded: `generate_lead` (form sent), `whatsapp_click`, `phone_click`, `email_click`, with `division`. Never loads on `/portal`.
+- [x] PRAZ number and 5 category codes on `/procurement`, kept in `praz` in `lib/site.ts` (`validUntil` to update yearly). Compliance tracker now has all 5 codes.
+- [ ] **PRAZ certificates expire 31 Dec 2026.** Fuselage must renew; then update `praz.validUntil` in `lib/site.ts` and the dates in `lib/compliance.ts`.
+- [ ] `NEXT_PUBLIC_GA4_ID` from Mako → set on Vercel and redeploy (privacy notice switches its wording automatically). Mark `generate_lead` and `whatsapp_click` as key events.
+- [ ] Map pin for 5686 Knowe, Norton → `company.geo` in `lib/site.ts` (Donnovan).
+- [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs` (Mako).
+- [ ] Search Console (Domain property, verify by DNS TXT at Porkbun), submit `https://www.fuselageresources.com/sitemap.xml`, request indexing for the 11 pages. Then import into Bing Webmaster Tools.
+- [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
+- [ ] Site email: the pack wants an address on the site's own domain (`{{EMAIL}}`). Waiting on Fuselage (see Domain and email).
+- Not built: a separate `/thank-you` page. The form confirms on the same page and sends `generate_lead` there instead.
+
 ## Mako's code review (11 Dec 2026), status 14 Dec
 1. **Security**
    - [x] README no longer contains any login. Code has no default or shared login: with `PORTAL_USERS` unset nobody can sign in.
@@ -19,8 +54,8 @@ Tick items in a commit when done so the whole team can see progress.
    - [x] History scanned: no API keys, Blob tokens or `.env` files were ever committed. Exposed: the 3 screening PDFs and the
          default preview password `sofala-preview` (no longer accepted by the code).
    - [x] `private-docs/` purged from Git history and force-pushed (14 Dec; verified 0 commits on GitHub). Anyone with an older clone must re-clone.
-   - [ ] Make the GitHub repo **private** (Donnovan). Rewritten history still survives in old clones and forks.
-   - [ ] Vercel: set `PORTAL_USERS`, rotate `PORTAL_SESSION_SECRET` (ends every old session), delete `PORTAL_DEMO_EMAIL`/`PORTAL_DEMO_PASSWORD`.
+   - [x] GitHub repo made **private** (14 Dec).
+   - [x] Vercel: `PORTAL_USERS` set (Donnovan, Mako, Ernest, Jerome, Zirah), demo login settings deleted. Session secret kept: old sessions are already invalid because accounts are checked on every request.
 2. **Sofala**
    - [x] Named accounts replace the shared login (`PORTAL_USERS`, scrypt hashes, `scripts/portal-user.mjs`). Removing an account ends its sessions.
    - [ ] Database records, de-duplication, 50/month cap, sweeps, ranking, digest: plan and open questions in `docs/SOFALA.md`.

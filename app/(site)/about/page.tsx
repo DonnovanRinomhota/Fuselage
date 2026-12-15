@@ -1,11 +1,12 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-import { company, divisions, team } from "@/lib/site";
+import { company, divisions, serviceHref, team } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description: "Fuselage Resources is a unified procurement partner in Norton, Zimbabwe, supplying government entities, institutions, contractors and businesses.",
-};
+export const metadata = pageMeta(
+  "/about",
+  "About Fuselage Resources | Procurement & Supply, Norton",
+  "Fuselage Resources is a procurement and supply company in Norton, Zimbabwe, serving government, institutions, contractors and farms. Request a quote.",
+);
 
 export default function About() {
   return (
@@ -26,7 +27,7 @@ export default function About() {
               delivery, and we work alongside procurement teams on tender requirements.
             </p>
             <ul className="tick-list" style={{ columns: 1 }}>
-              {divisions.map((d) => <li key={d.slug}><Link href={`/services/${d.slug}`}>{d.name}</Link></li>)}
+              {divisions.map((d) => <li key={d.slug}><Link href={serviceHref(d.slug)}>{d.name}</Link></li>)}
             </ul>
           </div>
           <div>

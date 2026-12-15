@@ -15,7 +15,8 @@ export default function SiteHeader() {
         </button>
         <nav id="main-nav" className="nav" data-open={open} aria-label="Main" onClick={() => setOpen(false)}>
           <Link href="/#services">What we supply</Link>
-          <Link href="/how-we-work">How we work</Link>
+          <Link href="/procurement">Procurement</Link>
+          <Link href="/#sectors">Who we supply</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/contact" className="btn btn-primary">Request a quotation</Link>

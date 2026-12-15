@@ -1,21 +1,22 @@
 import Link from "next/link";
 import ServiceFinder from "@/components/ServiceFinder";
 import ClientStrip from "@/components/ClientStrip";
-import { clientGroups, company, divisions, process } from "@/lib/site";
+import { clientGroups, process, type Faq } from "@/lib/site";
+import { pageMeta, sharedFaqs } from "@/lib/seo";
+import Faqs from "@/components/Faqs";
 
-const faqs = [
+export const metadata = pageMeta(
+  "/",
+  "Fuselage Resources | Procurement & Supply, Norton Zimbabwe",
+  "Fuselage Resources in Norton: one supplier of borehole drilling, construction materials and bulk food for institutions and farms. Request a quote.",
+);
+
+const faqs: Faq[] = [
   {
-    q: "What does Fuselage Resources do?",
-    a: `${company.summary} We cover borehole drilling and water solutions, construction materials, meat products, fresh produce, and groceries and provisions.`,
+    q: "Who supplies boreholes, building materials and food to institutions in Zimbabwe?",
+    a: "Fuselage Resources in Norton gives government, institutions, contractors and farms one point of contact for borehole drilling, construction materials and bulk food, from quotation to phased delivery.",
   },
-  {
-    q: "Do you supply government and council tenders?",
-    a: "Yes. We are registered with PRAZ and work alongside procurement teams on tender requirements, including phased deliveries for framework agreements.",
-  },
-  {
-    q: "How do I get a quotation?",
-    a: "Send your list, bill of quantities or tender schedule through the request form, by email or by phone. You get a reference number straight away and the right person replies.",
-  },
+  sharedFaqs.quote,
   {
     q: "How does payment work?",
     a: "Payment terms are agreed when your order or purchase order is confirmed. Depending on the order, you pay upfront or after delivery.",
@@ -29,37 +30,17 @@ const faqs = [
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const service = (await searchParams).service || "";
 
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      name: company.name,
-      description: company.summary,
-      slogan: company.positioning,
-      email: company.email,
-      telephone: company.phones,
-      address: { "@type": "PostalAddress", streetAddress: "5686 Knowe", addressLocality: "Norton", addressCountry: "ZW" },
-      areaServed: { "@type": "Country", name: "Zimbabwe" },
-      makesOffer: divisions.map((d) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: d.name } })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
-  ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ServiceFinder
         initial={service}
         intro={
           <>
-            <h1>Unified procurement solutions</h1>
+            <h1>One supplier for water, building and food supply in Zimbabwe</h1>
             <p className="lede">
-              Tell us what you need. We source it, quote it and deliver it for government entities, institutions,
-              contractors and businesses across Zimbabwe, from one point of contact.
+              Unified procurement solutions: tell us what you need. We source it, quote it and deliver it for government
+              entities, institutions, contractors and farms across Zimbabwe, from one point of contact.
             </p>
           </>
         }
@@ -77,7 +58,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="sectors">
         <div className="wrap split">
           <div>
             <h2>Who we supply</h2>
@@ -86,7 +67,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
             </p>
           </div>
           <table className="clients">
-            <tbody>{clientGroups.map((c) => <tr key={c.name}><th scope="row">{c.name}</th><td>{c.who}</td></tr>)}</tbody>
+            <tbody>
+              {clientGroups.map((c) => (
+                <tr key={c.name}>
+                  <th scope="row">{c.href ? <Link href={c.href}>{c.name}</Link> : c.name}</th>
+                  <td>{c.who}</td>
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
       </section>
@@ -116,19 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </div>
       </section>
 
-      <section className="section" id="faq">
-        <div className="wrap" style={{ maxWidth: 860 }}>
-          <h2>Questions</h2>
-          <div className="faq">
-            {faqs.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faqs faqs={faqs} />
     </>
   );
 }

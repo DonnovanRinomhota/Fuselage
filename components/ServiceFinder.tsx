@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { divisions, enquiryTypes, team, type EnquiryType } from "@/lib/site";
+import { serviceHref } from "@/lib/site";
 
 /**
  * "What are you looking for?" dropdown (team decision, 13 Dec 2026): visitors only see the service they choose.
@@ -94,7 +95,7 @@ export default function ServiceFinder({ initial, intro }: { initial: string; int
                   </div>
                   <p style={{ marginTop: "1.2rem", display: "flex", gap: ".7rem", flexWrap: "wrap" }}>
                     <Link href={`/contact?type=quote&service=${d.slug}#enquiry`} className="btn btn-primary">Request a quotation</Link>
-                    <Link href={`/services/${d.slug}`} className="btn btn-ghost">Full service page</Link>
+                    <Link href={serviceHref(d.slug)} className="btn btn-ghost">Full service page</Link>
                   </p>
                 </div>
               </div>

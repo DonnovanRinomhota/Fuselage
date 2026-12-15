@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import EnquiryForm from "@/components/EnquiryForm";
 import { company, divisions, enquiryTypes, team, type EnquiryType } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Request a quotation",
-  description: "Send your requirements, bill of quantities or tender schedule to Fuselage Resources and get a reference number straight away.",
-};
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/contact",
+  "Request a Quotation | Fuselage Resources, Norton Zimbabwe",
+  "Send your requirements, bill of quantities or tender schedule to Fuselage Resources and get a reference number straight away. Request a quote.",
+);
 
 export default async function Contact({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
