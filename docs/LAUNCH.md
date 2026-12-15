@@ -12,6 +12,20 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Portal report uses agreement terms: USD 30/month, up to 50 opportunities, 1.75% success fee
 - [x] Compliance reminders (daily cron) and tender uploads to the tenders inbox
 
+## Signed agreement and team decisions (15 Dec 2026)
+**Services agreement**, signed by Ernest Jolomos (SAS, 8 Dec) and Webster Tapiwanashe Chinyoka (Fuselage, 11 Dec). Copy shared by Jolo on Slack; not stored in this repo.
+- Confirms the report: USD 30/month for up to 50 opportunities (3.2–3.3), no per-tender fee (3.4), 1.75% success fee (4.1).
+- An opportunity counts once it's uploaded to Sofala and Fuselage is notified; updates and re-shares don't count again (3.6). The Sofala build must enforce this.
+- Billing dates: subscription invoiced after each month, due on the 15th of the next month (8.2); success fee invoiced on award, due within 90 days of the award date (4.4);
+  **website setup USD 250 due 30 days after launch** (5.2; site live 15 Dec 2026, so due 14 Jan 2027); **hosting and domain USD 65/year due on launch** (5.3).
+- [ ] Gaps in the signed copy for Jolo: the commencement date (2.2) and both parties' full registered legal names and company numbers (clause 1) are still blank.
+
+**Decisions on Slack**
+- Jolo: PRAZ renewal parked for now. Two addresses: `enquiries@` and `tenders@fuselageresources.com` (free Porkbun forwarding to Webster's Outlook). Location pin -17.914083, 30.654026 (added to the site's Google data and as a map link).
+- Mako: GA4 stays off until he sends the Measurement ID (no property access). No social or Google Business links until verified ones exist; no placeholders.
+- Mako: GitHub write access for `mansmako` (granted 15 Dec). Hosting and tender-data decisions recorded in `docs/HOSTING.md` and `docs/SOFALA.md`.
+- [ ] Agree with Mako who builds the Sofala/Firebase work, so it isn't written twice.
+
 ## Domain and email (15 Dec 2026)
 - [x] Domain **fuselageresources.com** bought (Porkbun, Donnovan's account; registrant Fuselage Resources). `fuselage.com` was taken.
       **To do:** push it to a Spiritus/Fuselage Porkbun account later (Domain → Details → Push Domain; needs ID verification).
@@ -20,8 +34,9 @@ Tick items in a commit when done so the whole team can see progress.
 - [x] Vercel: `RESEND_API_KEY`, `EMAIL_FROM=Fuselage Resources <enquiries@fuselageresources.com>`, `SITE_URL=https://www.fuselageresources.com`.
 - [x] Website on `www.fuselageresources.com`; the bare domain redirects to www (308). DNS at Porkbun: A `@` 216.198.79.1 and 64.29.17.1, CNAME `www` → Vercel.
 - [x] Email chain tested end to end on the live site (15 Dec): auto-reply and team copy delivered, replies go to the right side.
-- [x] Routing: all website and Sofala emails go to `fuselageresources@outlook.com`, which Webster checks (confirmed by Jolo, 15 Dec).
-      Optional later: `enquiries@` / `tenders@` / `orders@fuselageresources.com` via Porkbun forwarding, if Fuselage wants addresses on its own domain.
+- [x] Routing: all website and Sofala emails reach `fuselageresources@outlook.com`, which Webster checks (confirmed by Jolo, 15 Dec).
+- [ ] Switch to `enquiries@` (quotations, accounts, orders) and `tenders@` (tenders, tender uploads, compliance reminders), both forwarding to Outlook:
+      1) create the two forwards in Porkbun, 2) test both, 3) deploy the site update that shows them, 4) point the Vercel routing settings at them.
 - [ ] Invite Mako to the Resend team (Settings → Team).
 
 ## SEO and AEO implementation pack (14 Dec 2026), status 15 Dec
@@ -37,10 +52,10 @@ Decisions (Donnovan, 15 Dec): roles only, no staff names, even in structured dat
 - [x] WhatsApp links (prefilled) on supply pages, procurement, sectors and footer.
 - [x] GA4 events coded: `generate_lead` (form sent), `whatsapp_click`, `phone_click`, `email_click`, with `division`. Never loads on `/portal`.
 - [x] PRAZ number and 5 category codes on `/procurement`, kept in `praz` in `lib/site.ts` (`validUntil` to update yearly). Compliance tracker now has all 5 codes.
-- [ ] **PRAZ certificates expire 31 Dec 2026.** Fuselage must renew; then update `praz.validUntil` in `lib/site.ts` and the dates in `lib/compliance.ts`.
-- [ ] `NEXT_PUBLIC_GA4_ID` from Mako → set on Vercel and redeploy (privacy notice switches its wording automatically). Mark `generate_lead` and `whatsapp_click` as key events.
-- [x] Map pin for 5686 Knowe, Norton → `company.geo` in `lib/site.ts` (coordinates shared by Ernest in #fuselage, 15 Dec).
-- [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs` (Mako).
+- [ ] **PRAZ certificates expire 31 Dec 2026.** Parked by Jolo for now. When renewed, update `praz.validUntil` in `lib/site.ts` and the dates in `lib/compliance.ts`.
+- [ ] `NEXT_PUBLIC_GA4_ID`: off by Mako's decision until he sends the ID. Then set on Vercel and redeploy; mark `generate_lead` and `whatsapp_click` as key events.
+- [x] Map pin for 5686 Knowe, Norton in `company.geo` (from Jolo).
+- [ ] Google Business Profile, LinkedIn and Facebook URLs → `company.sameAs`, only once verified (Mako). No placeholders.
 - [ ] Search Console (Domain property, verify by DNS TXT at Porkbun), submit `https://www.fuselageresources.com/sitemap.xml`, request indexing for the 11 pages. Then import into Bing Webmaster Tools.
 - [ ] Rich Results Test and Schema.org validator on the live pages; PageSpeed Insights (mobile) on home and the three supply pages.
 - [x] Site email: `fuselageresources@outlook.com` (Webster). Can move to an address on the domain later.

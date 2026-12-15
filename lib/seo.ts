@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, divisions, praz, supplyPages, type Faq, type SupplyPage } from "./site";
+import { company, divisions, mapsHref, praz, supplyPages, type Faq, type SupplyPage } from "./site";
 
 /** Canonical origin, e.g. https://www.fuselageresources.com (SITE_URL on Vercel). */
 export const siteUrl = () =>
@@ -53,7 +53,10 @@ export function orgGraph() {
       itemListElement: supplyPages.map((p) => ({ "@type": "OfferCatalog", name: p.schemaName, url: `${base}${p.path}` })),
     },
   };
-  if (company.geo) org.geo = { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng };
+  if (company.geo) {
+    org.geo = { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng };
+    org.hasMap = mapsHref();
+  }
   if (company.sameAs.length) org.sameAs = company.sameAs;
   return {
     "@context": "https://schema.org",

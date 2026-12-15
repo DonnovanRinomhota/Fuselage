@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, sectors, supplyPages, whatsappHref } from "@/lib/site";
+import { company, mapsHref, sectors, supplyPages, whatsappHref } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -29,7 +29,7 @@ export default function SiteFooter() {
               {company.phones.map((p) => <li key={p}><a href={`tel:${p.replace(/\s/g, "")}`}>{p}</a></li>)}
               <li><a href={whatsappHref()}>WhatsApp</a></li>
               <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
-              <li>{company.address}</li>
+              <li>{mapsHref() ? <a href={mapsHref()} target="_blank" rel="noopener">{company.address}</a> : company.address}</li>
             </ul>
           </div>
         </div>

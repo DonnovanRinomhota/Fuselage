@@ -37,4 +37,9 @@ Firebase App Hosting fits the budget and the team's GCP direction (13 Dec call).
 4. Cloud Scheduler jobs for the compliance reminder and Sofala sweeps; remove `vercel.json` crons.
 5. Point the domain at App Hosting; keep Vercel running until the new site passes the same checks.
 
-Decision owner: Mako. Until decided, the Vercel preview stays as the staging site.
+## Decision (Mako, 15 Dec 2026)
+- Target **Firebase App Hosting** for Sofala. Keep the current production site live and migrate **through staging first**.
+- **Firestore** for tender records, **private Cloud Storage** for documents, **Cloud Scheduler** for sweeps.
+- Budget alerts and instance limits from day one.
+- **Don't enable paid billing or switch production** until the billing owner approves and the migration passes checks.
+- Until then, production stays on Vercel (`www.fuselageresources.com`). Note: Vercel Hobby is non-commercial and blocks deploys of other people's commits to the private repo.

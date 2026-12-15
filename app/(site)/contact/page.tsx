@@ -1,5 +1,5 @@
 import EnquiryForm from "@/components/EnquiryForm";
-import { company, divisions, enquiryTypes, team, type EnquiryType } from "@/lib/site";
+import { company, divisions, enquiryTypes, mapsHref, team, type EnquiryType } from "@/lib/site";
 
 import { pageMeta } from "@/lib/seo";
 
@@ -35,6 +35,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
               </ol>
             </div>
             <p className="small muted">Prefer to call? {company.phones[0]}</p>
+            {mapsHref() && <p className="small muted">Visit us: <a href={mapsHref()} target="_blank" rel="noopener">{company.address} (map)</a></p>}
           </aside>
         </div>
       </section>
