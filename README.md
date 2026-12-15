@@ -41,7 +41,14 @@ Portal sign-in uses **named accounts** only (no shared or default login). Accoun
 ```bash
 node scripts/portal-user.mjs add --name "Full Name" --email person@example.com --role owner   # prints a one-time password
 node scripts/portal-user.mjs remove --email person@example.com                                # signs them out after redeploy
+
+# Choose a password instead (hidden while typing, kept out of shell history), at least 12 characters:
+read -s -p "New password: " NEWPW; echo; export NEWPW
+node scripts/portal-user.mjs set-password --email person@example.com
+unset NEWPW
 ```
+
+Passwords don't expire. Self-service "change my password" in the portal comes with the Sofala database.
 
 Paste the printed value into `PORTAL_USERS` on Vercel and redeploy. Never commit `portal-users.local.json`, passwords or client documents. Screening PDFs live in the private Blob store under `files/samples/` (see `scripts/upload-sample-docs.mjs`), not in this repo.
 
