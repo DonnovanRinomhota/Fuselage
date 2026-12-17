@@ -8,7 +8,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   return (
     <div className="login">
       <section className="login-side">
-        <Link href="/" className="brand"><img src="/img/logo.png" alt="Fuselage Resources" style={{ height: 40, filter: "brightness(0) invert(1)" }} /></Link>
+        <Link href="/" className="brand"><img src="/img/logo-white.png" alt="Fuselage Resources" width={172} height={40} style={{ height: 40, width: "auto" }} /></Link>
         <div>
           <h1>Find the right tenders before they close</h1>
           <p style={{ marginTop: "1rem", color: "#c3d2e4" }}>Sofala screens PRAZ tenders that match Fuselage, then prepares bid drafts for your review.</p>

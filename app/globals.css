@@ -1,21 +1,25 @@
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/index.css";
 
 :root {
-  --navy: #1b3358;
-  --navy-deep: #12243f;
-  --water: #1f7ac2;
-  --water-soft: #e3f0fa;
-  --chalk: #f4f7fa;
-  --line: #d6dee8;
-  --ink: #15202e;
-  --granite: #586474;
+  /* Brand palette from Zirah's brand guide (16 Dec 2026): Midnight Navy, Steel Blue, Frost, Gunmetal. */
+  --navy: #0b2347;       /* Midnight Navy, primary */
+  --navy-deep: #071830;  /* darker Midnight Navy for the footer */
+  --water: #34658e;      /* Steel Blue, secondary (links, accents) */
+  --water-soft: #e4edf5; /* Steel Blue tint */
+  --chalk: #f2f5f8;      /* Frost, accent background */
+  --line: #d5dde6;
+  --ink: #282f37;        /* Gunmetal, neutral text */
+  --granite: #56606c;
   --gold: #d9a521;
   --gold-soft: #fbf1d6;
   --red: #b3261e;
   --green: #1d7a4c;
   --white: #fff;
 
-  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  /* Guide: Archivo (Black) for titles, Aptos for headings, subtitles and body.
+     Aptos isn't licensed as a web font, so it's used where installed (Windows 11, Microsoft 365) with close system fallbacks. */
+  --font: Aptos, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-title: "Archivo Variable", "Archivo", Aptos, system-ui, sans-serif;
   --measure: 68ch;
   --radius-s: 4px;
   --radius-m: 10px;
@@ -30,7 +34,6 @@ body {
   line-height: 1.55;
   color: var(--ink);
   background: var(--white);
-  font-variation-settings: "wdth" 100;
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--water); text-underline-offset: 0.18em; }
@@ -39,15 +42,13 @@ a:hover { color: var(--navy); }
 
 h1, h2, h3, h4 {
   margin: 0;
-  font-variation-settings: "wdth" 118;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
   color: var(--navy);
 }
-h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; }
-h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 760; }
+h1 { font-family: var(--font-title); font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.015em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 700; letter-spacing: -0.01em; }
 h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
-h4 { font-size: 1.05rem; font-weight: 700; font-variation-settings: "wdth" 100; }
+h4 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0 0 1em; max-width: var(--measure); }
 .lede { font-size: 1.2rem; color: var(--granite); max-width: 56ch; }
 
@@ -82,6 +83,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; }
 .brand { display: flex; align-items: center; }
 .brand img { height: 40px; width: auto; }
+.footer-logo { height: 36px; width: auto; margin-bottom: 1rem; }
 .nav { display: flex; align-items: center; gap: 1.6rem; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 550; font-size: .98rem; }
 .nav a:hover { color: var(--water); }
@@ -143,7 +145,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .process { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); counter-reset: step; }
 .process li { counter-increment: step; padding: 0 1.5rem 0 0; border-top: 4px solid var(--water); padding-top: 1rem; position: relative; }
 .process li + li { margin-left: 0; }
-.process li::before { content: counter(step); display: block; font-size: 2.6rem; font-weight: 800; font-variation-settings: "wdth" 125; color: var(--water); line-height: 1; margin-bottom: .6rem; }
+.process li::before { content: counter(step); display: block; font-size: 2.6rem; font-family: var(--font-title); font-weight: 900; color: var(--water); line-height: 1; margin-bottom: .6rem; }
 .process h3 { font-size: 1.15rem; }
 .process p { margin-top: .5rem; color: var(--granite); font-size: .98rem; }
 .bg-navy .process p { color: #c3d2e4; }
@@ -153,7 +155,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 /* Client groups table */
 .clients { width: 100%; border-collapse: collapse; margin-top: 2rem; }
 .clients th, .clients td { text-align: left; padding: 1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.clients th { width: 34%; color: var(--navy); font-size: 1.1rem; font-variation-settings: "wdth" 112; }
+.clients th { width: 34%; color: var(--navy); font-size: 1.1rem; }
 .clients td { color: var(--granite); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
@@ -207,7 +209,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .portal-top .who { display: flex; align-items: center; gap: 1rem; font-size: .92rem; }
 .portal-top form button { background: none; border: 1.5px solid #8ea3bf; color: #fff; border-radius: var(--radius-s); padding: .35rem .75rem; font: inherit; font-size: .88rem; cursor: pointer; }
 .portal-mark { display: flex; align-items: baseline; gap: .7rem; color: #fff; text-decoration: none; }
-.portal-mark b { font-size: 1.25rem; font-variation-settings: "wdth" 125; font-weight: 800; letter-spacing: .02em; }
+.portal-mark b { font-size: 1.25rem; font-family: var(--font-title); font-weight: 900; letter-spacing: .02em; }
 .portal-mark span { color: #9fb3cc; font-size: .9rem; }
 .sample-bar { grid-column: 1 / -1; max-width: none; margin: 0; background: var(--gold-soft); color: #5b4508; border-bottom: 1px solid #ecd9a1; padding: .5rem 1.4rem; font-size: .9rem; }
 .portal-nav { background: var(--white); border-right: 1px solid var(--line); padding: 1.2rem .8rem; }
@@ -233,7 +235,7 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .today { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.4rem 0 1.6rem; }
 .today a { text-decoration: none; color: inherit; }
 .today .panel { height: 100%; }
-.today .n { display: block; font-size: 2.2rem; font-weight: 800; color: var(--navy); font-variation-settings: "wdth" 115; line-height: 1.1; }
+.today .n { display: block; font-size: 2.2rem; font-family: var(--font-title); font-weight: 900; color: var(--navy); line-height: 1.1; }
 .today .panel:hover { border-color: var(--water); }
 @media (max-width: 960px) { .today { grid-template-columns: 1fr 1fr; } }
 .grid-2 { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; align-items: start; }

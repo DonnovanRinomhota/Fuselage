@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h4>{company.name}</h4>
+            <img src="/img/logo-white.png" alt={company.name} width={155} height={36} className="footer-logo" />
             <p>{company.positioning} for government entities, institutions, contractors and farms in Zimbabwe.</p>
           </div>
           <div>

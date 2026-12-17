@@ -27,7 +27,7 @@ export function orgGraph() {
     name: company.name,
     legalName: company.legalName,
     url: `${base}/`,
-    logo: `${base}/img/logo.png`,
+    logo: `${base}/img/logo-mark.png`,
     image: `${base}/img/logo.png`,
     description:
       "Fuselage Resources is a unified procurement and supply company in Norton, Zimbabwe. It gives government entities, institutions, contractors and farms one accountable point of contact for borehole drilling, construction materials and institutional food supply, from quotation to phased delivery.",

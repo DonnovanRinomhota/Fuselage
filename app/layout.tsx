@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   title: { default: TITLE, template: "%s | Fuselage Resources" },
   description: DESCRIPTION,
   keywords,
-  icons: { icon: "/img/logo.png" },
   openGraph: { type: "website", siteName: "Fuselage Resources", title: TITLE, description: DESCRIPTION, locale: "en_ZW" },
 };
 

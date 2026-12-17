@@ -8,7 +8,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="wrap">
         <Link href="/" className="brand" aria-label="Fuselage Resources home">
-          <img src="/img/logo.png" alt="Fuselage Resources" width={146} height={40} />
+          <img src="/img/logo.png" alt="Fuselage Resources" width={172} height={40} />
         </Link>
         <button className="nav-toggle" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>
           Menu

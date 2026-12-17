@@ -23,13 +23,18 @@ this file is the short index.
 | Firestore records with transactional 50/month count (replaces Blob JSON) | Mako | `codex/fuselage-implementation` (Blob dedup + cap merged in PR #1) | 15 Dec | Paused (Mako on a break) |
 | GA4 Measurement ID; verified Google Business / LinkedIn / Facebook links | Mako | Vercel env / `lib/site.ts` | 15 Dec | Waiting on Mako |
 | Past-client list and keywords | Ernest | `lib/site.ts` (`pastClients`, `keywords`) | 13 Dec | Waiting on Ernest |
-| New logo and brand colours (brand guide posted 16 Dec, 33 MB PDF) | Zirah → Donnovan to apply | `public/img/logo.png`, `app/globals.css` | 16 Dec | Guide received; applying next |
 | QAT re-run after the 17 Dec fixes; production upload test (S6) | Mako (QAT), Donnovan (upload) | live site | 17 Dec | Ready for re-test |
 | `.co.zw` domain: buy or not | Ernest / Donnovan | Slack | 15 Dec | Waiting on Ernest's answer |
 
 ## Log (newest first)
 
 ### 17 Dec 2026
+- **Donnovan:** applied Zirah's brand guide (16 Dec) to the website and Sofala.
+  - **Logo:** new primary horizontal logo in the header (`public/img/logo.png`), and a white version in the footer and on the Sofala sign-in (`logo-white.png`).
+  - **Icons:** the F&R mark is now the browser icon (`app/icon.png`), the phone icon (`app/apple-icon.png`) and the schema logo (`logo-mark.png`).
+  - **Colours:** Midnight Navy #0B2347, Steel Blue #34658E, Frost #F2F5F8 and Gunmetal #282F37. The guide prints Frost as "#F2F25F8" (one character too many). We used #F2F5F8, which matches its swatch; Zirah to confirm.
+  - **Type:** Archivo Black for titles and Aptos for headings and body. Aptos isn't licensed as a web font, so it's used where installed, falling back to Segoe UI or Roboto.
+  - Gold, red and green remain only for focus rings and warning, error and success states, not as brand colours.
 - **Donnovan:** fixes from Mako's 15 Dec QAT (6/14, "not ready"):
   - S1: the inbox and alerts are worked out from the real tender list and today's date. Closed tenders no longer raise alerts, and a past tender that wasn't approved shows as Closed.
   - S2: "Needs you" also lists in-profile tenders closing within 3 days that still need a bid/no-bid decision.
