@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireSession } from "@/lib/portal-session";
-import { closesIn, fmtClose, sampleInbox } from "@/lib/sofala-sample";
+import { closesIn, fmtClose, inboxFor, isIncomplete, missingFacts } from "@/lib/sofala-sample";
 import { loadTenders, READ_ERROR_NOTICE } from "@/lib/tenders";
 import { certs, daysLeft } from "@/lib/compliance";
 import { RecBadge } from "@/components/portal/TenderBits";
@@ -17,8 +17,19 @@ export default async function Today() {
   const closingSoon = open.filter((t) => closesIn(t.closes).urgent);
   const active = open.filter((t) => ["input_needed", "ready_for_review", "shortlisted"].includes(t.state));
   const review = open.filter((t) => t.state === "ready_for_review");
-  const tasks = open.filter((t) => t.task);
+  // Needs you (QAT S2): open tasks, plus any in-profile tender still awaiting a bid decision that closes within 3 days.
+  const decide = open.filter((t) => !t.task && t.inProfile && (t.state === "new" || t.state === "shortlisted") && closesIn(t.closes).urgent);
+  const tasks = [
+    ...open.filter((t) => t.task).map((t) => ({ t, text: t.task! })),
+    ...decide.map((t) => ({
+      t,
+      text: isIncomplete(t)
+        ? `Decide whether to bid. Get ${missingFacts(t).join(", ")} from e-GP first.`
+        : "Decide whether to bid before it closes.",
+    })),
+  ].sort((a, b) => +new Date(a.t.closes) - +new Date(b.t.closes));
   const certDays = Math.min(...certs.map((c) => daysLeft(c.expires)));
+  const inbox = inboxFor(tenders, certDays);
 
   const tiles = [
     { n: newMatches.length, label: "New matches", href: "/portal/tenders?state=new" },
@@ -42,17 +53,17 @@ export default async function Today() {
           <div className="panel-head"><h2 id="tasks-h">Needs you</h2></div>
           {tasks.length ? (
             <ul className="tlist">
-              {tasks.map((t) => (
+              {tasks.map(({ t, text }) => (
                 <li key={t.id}>
                   <div>
                     <Link className="t" href={`/portal/tenders/${t.id}`}>{t.reference}: {t.title}</Link>
-                    <div className="meta">{t.task}</div>
+                    <div className="meta">{text}</div>
                   </div>
                   <div style={{ textAlign: "right" }}><StateBadge state={t.state} /><br /><Due iso={t.closes} /></div>
                 </li>
               ))}
             </ul>
-          ) : <p className="muted">Nothing needs you right now. New matches arrive after each hourly check.</p>}
+          ) : <p className="muted">Nothing needs you right now. Until an authorised PRAZ feed is in place, the Spiritus team adds new tenders manually and you&apos;ll get an email when one matches.</p>}
           <div className="panel-head" style={{ marginTop: "1.6rem" }}><h2>Open tenders by closing date</h2><Link href="/portal/tenders" className="small">All tenders</Link></div>
           <ul className="tlist">
             {[...open].sort((a, b) => +new Date(a.closes) - +new Date(b.closes)).map((t) => (
@@ -69,7 +80,8 @@ export default async function Today() {
         <section className="panel" aria-labelledby="inbox-h">
           <div className="panel-head"><h2 id="inbox-h">Inbox</h2><Link href="/portal/inbox" className="small">Open inbox</Link></div>
           <ul className="tlist">
-            {sampleInbox.slice(0, 4).map((m) => (
+            {inbox.length === 0 && <li className="muted">No alerts right now.</li>}
+            {inbox.slice(0, 4).map((m) => (
               <li key={m.id} style={{ gridTemplateColumns: "1fr" }}>
                 <Link className="t" href={m.href}>{m.unread ? "● " : ""}{m.title}</Link>
                 <div className="meta">{m.when}. {m.body}</div>
@@ -77,8 +89,8 @@ export default async function Today() {
             ))}
           </ul>
           <Link href="/portal/compliance" className="callout rec-callout-no-bid" style={{ display: "block", marginTop: "1rem", textDecoration: "none", color: "inherit" }}>
-            <h3>Certificates expire in {certDays} days</h3>
-            <p>PRAZ, ZIMRA and NSSA all expire 31 Dec 2026. Open compliance.</p>
+            <h3>{certDays > 0 ? `Certificates expire in ${certDays} days` : "Certificates have expired"}</h3>
+            <p>PRAZ, ZIMRA and NSSA certificates need renewing. Open compliance.</p>
           </Link>
         </section>
       </div>

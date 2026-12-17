@@ -22,16 +22,33 @@ const recordHit = (ip: string) => hits.set(ip, [...recentHits(ip), Date.now()]);
 
 const clean = (v: unknown, max = 200) => String(v ?? "").trim().slice(0, max);
 
+/**
+ * Accepts JSON (the form's JavaScript) or a normal form POST (fallback when JavaScript doesn't run, QAT W7).
+ * Form posts get a 303 redirect back to /contact carrying only the reference or an error code, never personal details.
+ */
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!body) return NextResponse.json({ errors: { form: "The request was empty. Fill in the form and send it again." } }, { status: 400 });
+  const isForm = !(req.headers.get("content-type") || "").includes("application/json");
+  const body: Record<string, unknown> | null = isForm
+    ? await req.formData().then((f) => Object.fromEntries(f.entries())).catch(() => null)
+    : ((await req.json().catch(() => null)) as Record<string, unknown> | null);
+
+  const back = (params: Record<string, string>) =>
+    NextResponse.redirect(new URL(`/contact?${new URLSearchParams(params)}#enquiry`, req.url), 303);
+  const fail = (status: number, errors: Record<string, string>, code: string) =>
+    isForm
+      ? back({ error: code, ...(body?.type ? { type: String(body.type).slice(0, 20) } : {}), ...(body?.service ? { service: String(body.service).slice(0, 40) } : {}) })
+      : NextResponse.json({ errors }, { status });
+  const ok = (reference: string, routedTo?: string) =>
+    isForm ? back({ sent: reference }) : NextResponse.json({ reference, ...(routedTo ? { routedTo } : {}) });
+
+  if (!body) return fail(400, { form: "The request was empty. Fill in the form and send it again." }, "empty");
 
   // Honeypot: bots fill hidden fields. Pretend success so they don't retry.
-  if (clean(body.website)) return NextResponse.json({ reference: "FR-000000-0000" });
+  if (clean(body.website)) return ok("FR-000000-0000");
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (throttled(ip)) {
-    return NextResponse.json({ errors: { form: "Too many requests from this connection. Wait ten minutes, or call us." } }, { status: 429 });
+    return fail(429, { form: "Too many requests from this connection. Wait ten minutes, or call us." }, "busy");
   }
 
   const typeDef = enquiryTypes.find((t) => t.value === body.type) ?? enquiryTypes[0];
@@ -59,7 +76,7 @@ export async function POST(req: Request) {
   if (!isEmail(e.email)) errors.email = "Enter an email address like name@example.com.";
   if (e.phone.replace(/\D/g, "").length < 9) errors.phone = "Enter a phone or WhatsApp number, including the area code.";
   if (e.message.length < 10) errors.message = "Add a little more detail (at least 10 characters): items, quantities, or the tender number.";
-  if (Object.keys(errors).length) return NextResponse.json({ errors }, { status: 422 });
+  if (Object.keys(errors).length) return fail(422, errors, "invalid");
   recordHit(ip);
 
   const routeTo = ROUTES[typeDef.owner] || FALLBACK;
@@ -86,14 +103,11 @@ export async function POST(req: Request) {
 
   if (!toTeam.ok) {
     console.error("[enquiry] team email failed", e.reference, toTeam.error);
-    return NextResponse.json(
-      { errors: { form: "Your request couldn't be delivered to our team. Call +263 773 239 084 or email fuselageresources@outlook.com." } },
-      { status: 502 },
-    );
+    return fail(502, { form: "Your request couldn't be delivered to our team. Call +263 773 239 084 or email fuselageresources@outlook.com." }, "delivery");
   }
   if (!toCustomer.ok) console.warn("[enquiry] auto-reply failed", e.reference, toCustomer.error);
 
-  return NextResponse.json({ reference: e.reference, routedTo: owner.role });
+  return ok(e.reference, owner.role);
 }
 
 function makeReference() {

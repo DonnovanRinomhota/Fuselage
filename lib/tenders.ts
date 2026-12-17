@@ -1,5 +1,5 @@
 import { listUploadedTenders } from "./store";
-import { sampleTenders, type Tender } from "./sofala-sample";
+import { sampleTenders, withLiveState, type Tender } from "./sofala-sample";
 
 /**
  * Portal tender list for display: uploaded ones first, then the real tenders loaded as demo data.
@@ -17,7 +17,7 @@ export async function loadTenders(): Promise<{ tenders: Tender[]; readError: boo
     readError = true;
   }
   const ids = new Set(uploaded.map((t) => t.id));
-  const tenders = [...uploaded.sort((a, b) => (b.uploadedAt || "").localeCompare(a.uploadedAt || "")), ...sampleTenders.filter((t) => !ids.has(t.id))];
+  const tenders = [...uploaded.sort((a, b) => (b.uploadedAt || "").localeCompare(a.uploadedAt || "")), ...sampleTenders.filter((t) => !ids.has(t.id))].map((t) => withLiveState(t));
   return { tenders, readError };
 }
 

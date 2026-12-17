@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { closesIn, fmtClose } from "@/lib/sofala-sample";
+import { closesIn, fmtClose, isIncomplete, missingFacts } from "@/lib/sofala-sample";
 import { findTender } from "@/lib/tenders";
 import { Due, RecBadge, StateBadge } from "@/components/portal/TenderBits";
 import { recLabel } from "@/lib/sofala-sample";
@@ -41,6 +41,13 @@ export default async function TenderPage({ params, searchParams }: { params: Pro
       </div>
       <h1 style={{ marginTop: ".6rem", maxWidth: "32ch" }}>{t.title}</h1>
       <p className="muted" style={{ marginTop: ".5rem" }}>{t.entity} · {t.reference}</p>
+
+      {!past && isIncomplete(t) && (
+        <div className="notice notice-err" role="status" style={{ margin: "1.2rem 0" }}>
+          <strong>Incomplete: not ready to act on yet.</strong> Missing: {missingFacts(t).join(", ")}. Download the source document from
+          PRAZ e-GP and upload it here before deciding to bid.
+        </div>
+      )}
 
       {t.recommendation ? (
         <div className={`callout rec-callout rec-callout-${t.recommendation.decision}`} style={{ margin: "1.2rem 0" }}>

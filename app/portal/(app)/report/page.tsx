@@ -83,7 +83,7 @@ export default async function Report({ searchParams }: { searchParams: Promise<R
             </tbody>
           </table>
           <p className="small muted" style={{ marginTop: ".8rem" }}>
-            Terms from the services agreement draft (8 Dec 2026). The subscription is the same whether fewer than 50
+            Terms from the signed services agreement (signed 8 and 11 Dec 2026). The subscription is the same whether fewer than 50
             or the full 50 opportunities are shared, and an opportunity is counted once even if it&apos;s updated.
             Subscription invoiced after month end, due on the 15th. Website and hosting are invoiced separately.
           </p>

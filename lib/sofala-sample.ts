@@ -331,9 +331,9 @@ export const sampleTenders: Tender[] = [
     state: "new",
     inProfile: true,
     reasons: ["Building materials framework (GC007)"],
-    unknowns: ["Item list: download from e-GP today"],
+    unknowns: ["Item list: download from e-GP"],
     checklist: certs(["GC007"]),
-    summary: "Closes tomorrow night. Only worth pursuing if the documents are already in order.",
+    summary: "Closes 27 Nov at 23:59. Only worth pursuing if the documents are already in order.",
     source: GAZETTE,
     docs: [],
   },
@@ -374,12 +374,51 @@ export const stateLabel: Record<BidState, string> = {
   closed: "Closed",
 };
 
-export const sampleInbox = [
-  { id: 1, unread: true, when: "Today, 08:00", title: "Closes tomorrow: COG/FA/01/11/2026", body: "City of Gweru building materials framework closes 27 Nov, 23:59.", href: "/portal/tenders/cog-fa-01-11-2026" },
-  { id: 2, unread: true, when: "Today, 07:10", title: "Input needed: MUASTAPP0099/26", body: "Add quarry prices and a haulage rate to Marondera so the bid can be costed.", href: "/portal/tenders/muastapp0099-26" },
-  { id: 3, unread: false, when: "Yesterday, 17:00", title: "Draft ready for review: COH/S.17/2026", body: "Price schedule v1 for lots 6–12 is ready.", href: "/portal/tenders/coh-s17-2026" },
-  { id: 4, unread: false, when: "Mon, 09:00", title: "Certificates expire 31 Dec 2026", body: "All 5 PRAZ categories, ZIMRA tax clearance and NSSA need renewing.", href: "/portal/compliance" },
-];
+export type InboxItem = { id: string; unread: boolean; when: string; title: string; body: string; href: string };
+
+/**
+ * Inbox built from the tenders as they are *now* (QAT S1, 15 Dec): closed tenders never raise alerts, and
+ * "closes in" wording is calculated, not stored. Certificate reminders come from the compliance tracker.
+ */
+export function inboxFor(tenders: Tender[], certDays: number, now = new Date()): InboxItem[] {
+  const items: (InboxItem & { sort: number })[] = [];
+  for (const t of tenders) {
+    const c = closesIn(t.closes, now);
+    if (c.past) continue;
+    const href = `/portal/tenders/${t.id}`;
+    const closes = fmtClose(t.closes, t.timeKnown !== false);
+    if (t.state === "input_needed")
+      items.push({ id: `in-${t.id}`, unread: true, when: c.label, title: `Input needed: ${t.reference}`, body: t.task || "Information is missing before this bid can be costed.", href, sort: +new Date(t.closes) });
+    else if (t.state === "ready_for_review")
+      items.push({ id: `rv-${t.id}`, unread: true, when: c.label, title: `Ready for your review: ${t.reference}`, body: t.task || "A draft is ready for your review.", href, sort: +new Date(t.closes) });
+    else if (c.urgent && t.inProfile && (t.state === "new" || t.state === "shortlisted"))
+      items.push({ id: `cl-${t.id}`, unread: true, when: c.label, title: `Closes ${closes}: ${t.reference}`, body: `${t.buyer}: decide whether to bid.${isIncomplete(t) ? " The bid document isn't attached yet." : ""}`, href, sort: +new Date(t.closes) });
+  }
+  items.sort((a, b) => a.sort - b.sort);
+  if (certDays <= 30)
+    items.push({ id: "certs", unread: certDays <= 14, when: certDays > 0 ? `${certDays} days left` : "Expired", title: certDays > 0 ? `Certificates expire in ${certDays} days` : "Certificates have expired", body: "PRAZ categories, ZIMRA tax clearance and NSSA need renewing.", href: "/portal/compliance", sort: Infinity });
+  return items.map(({ sort: _s, ...i }) => i);
+}
+
+/** No tender document on file, or key facts still unknown: not ready to act on (QAT S4). */
+export function isIncomplete(t: Tender) {
+  return !t.docs.some((d) => d.kind === "tender");
+}
+
+/** What's missing before a tender can be acted on, in plain words. */
+export function missingFacts(t: Tender) {
+  const out: string[] = [];
+  if (!t.docs.some((d) => d.kind === "tender")) out.push("the bid document");
+  if (t.unknowns.some((u) => /item list|material list|bill of quantities/i.test(u))) out.push("the material list");
+  if (!t.bidSecurity) out.push("the bid security");
+  return out;
+}
+
+/** Tenders past their closing time that were still in progress show as Closed, with no open task (QAT S1). */
+export function withLiveState(t: Tender, now = new Date()): Tender {
+  if (!closesIn(t.closes, now).past || t.state === "approved" || t.state === "closed") return t;
+  return { ...t, state: "closed", task: undefined };
+}
 
 export function closesIn(iso: string, now = new Date()) {
   const ms = new Date(iso).getTime() - now.getTime();

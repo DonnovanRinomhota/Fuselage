@@ -23,9 +23,24 @@ this file is the short index.
 | Firestore records with transactional 50/month count (replaces Blob JSON) | Mako | `codex/fuselage-implementation` (Blob dedup + cap merged in PR #1) | 15 Dec | Paused (Mako on a break) |
 | GA4 Measurement ID; verified Google Business / LinkedIn / Facebook links | Mako | Vercel env / `lib/site.ts` | 15 Dec | Waiting on Mako |
 | Past-client list and keywords | Ernest | `lib/site.ts` (`pastClients`, `keywords`) | 13 Dec | Waiting on Ernest |
-| New logo and brand colours | Zirah | `public/img/logo.png`, `app/globals.css` | 11 Dec | Waiting on Zirah |
+| New logo and brand colours (brand guide posted 16 Dec, 33 MB PDF) | Zirah → Donnovan to apply | `public/img/logo.png`, `app/globals.css` | 16 Dec | Guide received; applying next |
+| QAT re-run after the 17 Dec fixes; production upload test (S6) | Mako (QAT), Donnovan (upload) | live site | 17 Dec | Ready for re-test |
+| `.co.zw` domain: buy or not | Ernest / Donnovan | Slack | 15 Dec | Waiting on Ernest's answer |
 
 ## Log (newest first)
+
+### 17 Dec 2026
+- **Donnovan:** fixes from Mako's 15 Dec QAT (6/14, "not ready"):
+  - S1: the inbox and alerts are worked out from the real tender list and today's date. Closed tenders no longer raise alerts, and a past tender that wasn't approved shows as Closed.
+  - S2: "Needs you" also lists in-profile tenders closing within 3 days that still need a bid/no-bid decision.
+  - S3: the "hourly checks" and "watches PRAZ" wording is gone. The site now says tenders are added manually until an authorised PRAZ feed is in place.
+  - S4: open tenders without the bid document show an "Incomplete" banner naming what's missing.
+  - S5: the report cites the signed agreement (8 and 11 Dec).
+  - W6: the 404 page links back to Home, Services, Procurement and Quotation.
+  - W7: the enquiry form posts properly without JavaScript (`method="post"`), and `/api/enquiry` accepts form posts and redirects to `/contact` with the reference or an error. No personal details go in the URL.
+- **QAT notes:**
+  - W8 was verified live on 15 Dec (real enquiry → team email + auto-reply). Spam controls are the honeypot and the 5-per-10-minutes rate limit.
+  - S6: signed-out file access returns 401 (checked 14 Dec). An upload on production is still to be tested.
 
 ### 15 Dec 2026
 - **Donnovan:** shared work log and PR checklist added (this file, `.github/pull_request_template.md`).

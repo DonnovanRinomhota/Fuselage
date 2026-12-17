@@ -51,7 +51,7 @@ export default function EnquiryForm({ defaultType, defaultService }: { defaultTy
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate>
+    <form className="form" method="post" action="/api/enquiry" onSubmit={onSubmit} noValidate>
       {errors.form && <div className="notice notice-err" role="alert">{errors.form}</div>}
       <div className="form-row">
         <div className="field">

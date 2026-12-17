@@ -11,7 +11,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
         <Link href="/" className="brand"><img src="/img/logo.png" alt="Fuselage Resources" style={{ height: 40, filter: "brightness(0) invert(1)" }} /></Link>
         <div>
           <h1>Find the right tenders before they close</h1>
-          <p style={{ marginTop: "1rem", color: "#c3d2e4" }}>Sofala watches PRAZ for tenders that match Fuselage, then prepares bid drafts for your review.</p>
+          <p style={{ marginTop: "1rem", color: "#c3d2e4" }}>Sofala screens PRAZ tenders that match Fuselage, then prepares bid drafts for your review.</p>
           <ul>
             <li>New matches, with the reason each one fits</li>
             <li>Closing deadlines and the documents each bid needs</li>
