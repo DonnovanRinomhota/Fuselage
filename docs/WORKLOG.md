@@ -18,7 +18,7 @@ this file is the short index.
 
 | What | Who | Branch / where | Since | Status |
 |---|---|---|---|---|
-| PRAZ e-GP data-feed request letter (draft for Mako's review) | Donnovan | docs, then Slack | 15 Dec | Next up |
+| PRAZ e-GP data-feed request letter (draft written 17 Dec, Claude doc) | Jolo (owner) | Claude doc, to send from Fuselage | 17 Dec | On hold until Jolo picks it up |
 | Firebase staging prep (`apphosting.yaml`, instance limits, Cloud Storage and Scheduler swaps). No billing or project changes. | Donnovan | not started | 15 Dec | Waiting for Mako to confirm he isn't on it |
 | Firestore records with transactional 50/month count (replaces Blob JSON) | Mako | `codex/fuselage-implementation` (Blob dedup + cap merged in PR #1) | 15 Dec | Paused (Mako on a break) |
 | GA4 Measurement ID; verified Google Business / LinkedIn / Facebook links | Mako | Vercel env / `lib/site.ts` | 15 Dec | Waiting on Mako |
@@ -29,6 +29,8 @@ this file is the short index.
 ## Log (newest first)
 
 ### 17 Dec 2026
+- **Donnovan:** removed the PRAZ registration block from `/procurement`, as Mako asked (17 Dec: "not for the public to see"). The supplier number, category codes and certificate expiry are no longer on any public page, in the schema, or in the tender FAQ. The site now says only "PRAZ-registered". The details stay in `lib/site.ts` for internal use.
+- **Donnovan:** PRAZ data-feed letter drafted; on hold, Jolo to own and send it.
 - **Donnovan:** applied Zirah's brand guide (16 Dec) to the website and Sofala.
   - **Logo:** new primary horizontal logo in the header (`public/img/logo.png`), and a white version in the footer and on the Sofala sign-in (`logo-white.png`).
   - **Icons:** the F&R mark is now the browser icon (`app/icon.png`), the phone icon (`app/apple-icon.png`) and the schema logo (`logo-mark.png`).

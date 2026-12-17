@@ -39,8 +39,9 @@ export const mapsHref = () =>
 export const whatsappHref = (topic = "") =>
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hello Fuselage, I'd like a quote for ${topic || "..."}`)}`;
 
-// PRAZ supplier registration. Certificates run to 31 Dec each year: update validUntil (and any category changes)
-// when the new certificates arrive. Shown on /procurement and used in the tender answer.
+// PRAZ supplier registration. Internal only (Sofala compliance): Mako, 17 Dec: not shown on the public website.
+// Certificates run to 31 Dec each year: update validUntil (and any category changes)
+// when the new certificates arrive. Kept for internal use; not rendered on public pages.
 export const praz = {
   supplierNumber: "PR2534168516",
   validUntil: "2026-12-31",
@@ -285,7 +286,7 @@ export const sectors: Sector[] = [
       { page: "water", text: "Boreholes, pumps, storage tanks and reticulation for communities, clinics and offices." },
       { page: "food", text: "Meat, fresh produce and groceries for institutions and events." },
     ],
-    note: "We are PRAZ-registered in five categories and work alongside procurement teams on tender requirements.",
+    note: "We are PRAZ-registered and work alongside procurement teams on tender requirements.",
   },
   {
     slug: "schools-and-hospitals",

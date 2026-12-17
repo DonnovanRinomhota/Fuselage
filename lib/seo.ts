@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, divisions, mapsHref, praz, supplyPages, type Faq, type SupplyPage } from "./site";
+import { company, divisions, mapsHref, supplyPages, type Faq, type SupplyPage } from "./site";
 
 /** Canonical origin, e.g. https://www.fuselageresources.com (SITE_URL on Vercel). */
 export const siteUrl = () =>
@@ -35,7 +35,6 @@ export function orgGraph() {
     foundingDate: company.foundingDate,
     identifier: [
       { "@type": "PropertyValue", propertyID: "Zimbabwe Companies Office entity number", value: company.entityNumber },
-      { "@type": "PropertyValue", propertyID: "PRAZ supplier number", value: praz.supplierNumber },
     ],
     address: {
       "@type": "PostalAddress",
@@ -98,10 +97,7 @@ export const sharedFaqs = {
   },
   tender: {
     q: "Does Fuselage Resources supply government tenders?",
-    a: `Yes. Fuselage is registered with the Procurement Regulatory Authority of Zimbabwe (PRAZ), supplier ${praz.supplierNumber}, for ${praz.categories
-      .map((c) => `${c.name.toLowerCase()} (${c.code})`)
-      .join(", ")
-      .replace(/, ([^,]*)$/, " and $1")}, and has supplied a town council and two public hospitals.`,
+    a: "Yes. Fuselage is registered with the Procurement Regulatory Authority of Zimbabwe (PRAZ) to supply boreholes, construction materials and food, and has supplied a town council and two public hospitals.",
   },
 } satisfies Record<string, Faq>;
 

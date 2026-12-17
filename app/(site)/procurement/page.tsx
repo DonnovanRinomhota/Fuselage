@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { praz, process, team, whatsappHref } from "@/lib/site";
+import { process, team, whatsappHref } from "@/lib/site";
 import { pageMeta, sharedFaqs } from "@/lib/seo";
 import Faqs from "@/components/Faqs";
 
 export const metadata = pageMeta(
   "/procurement",
   "Tender & Bulk Procurement Partner in Zimbabwe | Fuselage",
-  "PRAZ-registered in five categories. Send your bill of quantities or tender schedule for one quote, one contact and phased delivery. Request a quote.",
+  "PRAZ-registered supplier. Send your bill of quantities or tender schedule for one quote, one contact and phased delivery. Request a quote.",
 );
-
-const validUntil = new Date(`${praz.validUntil}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 export default function Procurement() {
   return (
@@ -30,23 +28,6 @@ export default function Procurement() {
           <ol className="process">
             {process.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.body}</p></li>)}
           </ol>
-        </div>
-      </section>
-
-      <section className="section bg-chalk" id="praz">
-        <div className="wrap split">
-          <div>
-            <h2>PRAZ registration</h2>
-            <p className="lede" style={{ marginTop: "1rem" }}>
-              Registered with the Procurement Regulatory Authority of Zimbabwe, supplier number {praz.supplierNumber}.
-            </p>
-            <p className="small muted" style={{ marginTop: ".8rem" }}>Certificates valid until {validUntil}.</p>
-          </div>
-          <table className="clients">
-            <tbody>
-              {praz.categories.map((c) => <tr key={c.code}><th scope="row">{c.code}</th><td>{c.name}</td></tr>)}
-            </tbody>
-          </table>
         </div>
       </section>
 
