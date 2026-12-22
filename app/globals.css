@@ -344,6 +344,19 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .marquee li { font-weight: 650; color: var(--granite); white-space: nowrap; font-size: 1.05rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee ul { animation: none; flex-wrap: wrap; width: auto; } }
+/* Logo strip: moves left to right, pauses on hover */
+.logo-marquee ul { gap: 3.5rem; align-items: center; padding: 1rem 0; animation-name: marquee-right; }
+.logo-marquee:hover ul { animation-play-state: paused; }
+.logo-marquee li { display: flex; align-items: center; height: 64px; }
+.logo-marquee img { height: 56px; width: auto; max-width: 180px; object-fit: contain; }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* The static row carries the names for screen readers; it is visually hidden unless motion is reduced. */
+.logo-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); list-style: none; }
+.logo-static img { height: 56px; width: auto; max-width: 180px; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { display: none; }
+  .logo-static { position: static; width: auto; height: auto; clip: auto; display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: center; padding: 1rem 0; margin: 0 auto; }
+}
 
 /* SEO pack pages (Dec 2026) */
 .strap { color: var(--water); font-weight: 600; margin: 0; }

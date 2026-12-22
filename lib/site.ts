@@ -336,9 +336,19 @@ export const process = [
   { title: "Delivery", body: "We deliver on time to your location, including phased deliveries." },
 ];
 
-// Past clients for the scrolling strip on the homepage. Empty = strip hidden.
-// Ernest is compiling the list (13 Dec 2026). Confirm Fuselage may name each client before adding it.
-export const pastClients: string[] = [];
+// Logo strip on the homepage (Ernest, #fuselage 22 Dec 2026: Webster's clients, logos only; Spiritus first).
+// Each logo is a file in public/img/clients/<file>.(png|svg|webp|jpg). A logo only shows once its file exists,
+// and the strip stays hidden until at least one client logo is in place.
+export type LogoItem = { name: string; file: string; partner?: boolean };
+export const pastClients: LogoItem[] = [
+  { name: "Spiritus Agentic Solutions", file: "spiritus", partner: true },
+  { name: "Ministry of Local Government and Public Works", file: "ministry-local-government" },
+  { name: "ZIMDEF (Harare, Mutare and Gweru)", file: "zimdef" },
+  { name: "ZESA National Training Centre", file: "zesa" },
+  { name: "Concession District Hospital", file: "concession-district-hospital" },
+  { name: "Mpilo Central Hospital", file: "mpilo-central-hospital" },
+  { name: "Chiredzi Town Council", file: "chiredzi-town-council" },
+];
 
 // Plain-language search phrases clients use (call, 13 Dec 2026). Used in page metadata.
 export const keywords = [

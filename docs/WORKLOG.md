@@ -28,6 +28,9 @@ this file is the short index.
 
 ## Log (newest first)
 
+### 22 Dec 2026
+- **Donnovan:** homepage logo strip for the organisations Webster has supplied (Ernest, #fuselage 22 Dec). Logos only, moving left to right, Spiritus first, pauses on hover, and a still row for visitors who turn motion off. Files go in `public/img/clients/` under the names in `pastClients` (`lib/site.ts`). A logo appears only once its file exists, and the strip stays hidden until at least one client logo is added.
+
 ### 17 Dec 2026
 - **Donnovan:** removed the PRAZ registration block from `/procurement`, as Mako asked (17 Dec: "not for the public to see"). The supplier number, category codes and certificate expiry are no longer on any public page, in the schema, or in the tender FAQ. The site now says only "PRAZ-registered". The details stay in `lib/site.ts` for internal use.
 - **Donnovan:** PRAZ data-feed letter drafted; on hold, Jolo to own and send it.
