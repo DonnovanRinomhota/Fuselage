@@ -344,12 +344,13 @@ p { margin: 0 0 1em; max-width: var(--measure); }
 .marquee li { font-weight: 650; color: var(--granite); white-space: nowrap; font-size: 1.05rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee ul { animation: none; flex-wrap: wrap; width: auto; } }
-/* Logo strip: moves left to right, pauses on hover */
-.logo-marquee ul { gap: 3.5rem; align-items: center; padding: 1rem 0; animation-name: marquee-right; }
+/* Logo strip: moves right to left in a seamless loop (Donnovan, 22 Dec), pauses on hover.
+   Spacing is a margin on each logo, not a gap, so both halves of the doubled row are exactly equal and the loop has no jump. */
+.logo-marquee ul { gap: 0; align-items: center; padding: 1rem 0; animation-name: marquee-left; }
 .logo-marquee:hover ul { animation-play-state: paused; }
-.logo-marquee li { display: flex; align-items: center; height: 80px; }
+.logo-marquee li { display: flex; align-items: center; height: 80px; margin-right: 3.5rem; }
 .logo-marquee img { height: 76px; width: auto; max-width: 190px; object-fit: contain; }
-@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 /* The static row carries the names for screen readers; it is visually hidden unless motion is reduced. */
 .logo-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); list-style: none; }
 .logo-static img { height: 76px; width: auto; max-width: 190px; object-fit: contain; }

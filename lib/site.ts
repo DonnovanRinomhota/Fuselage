@@ -336,7 +336,7 @@ export const process = [
   { title: "Delivery", body: "We deliver on time to your location, including phased deliveries." },
 ];
 
-// Logo strip on the homepage (Ernest, #fuselage 22 Dec 2026: Webster's clients, logos only; Spiritus first).
+// Logo strip on the homepage (Ernest, #fuselage 22 Dec 2026: Webster's clients, logos only; Spiritus first; moves right to left).
 // Each logo is a file in public/img/clients/<file>.(png|svg|webp|jpg). A logo only shows once its file exists,
 // Spiritus shows straight away; client logos join as their files are added.
 export type LogoItem = { name: string; file: string; partner?: boolean };

@@ -11,7 +11,7 @@ function logoSrc(file: string) {
 }
 
 /**
- * Logos moving left to right (Ernest, 22 Dec 2026). Spiritus comes first.
+ * Logos moving right to left in a continuous loop (22 Dec 2026). Spiritus comes first.
  * Only logos whose file exists are shown. Sits near the bottom of the home page, after the FAQs.
  */
 export default function ClientStrip() {
