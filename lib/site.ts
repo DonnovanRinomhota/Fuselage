@@ -338,7 +338,7 @@ export const process = [
 
 // Logo strip on the homepage (Ernest, #fuselage 22 Dec 2026: Webster's clients, logos only; Spiritus first).
 // Each logo is a file in public/img/clients/<file>.(png|svg|webp|jpg). A logo only shows once its file exists,
-// and the strip stays hidden until at least one client logo is in place.
+// Spiritus shows straight away; client logos join as their files are added.
 export type LogoItem = { name: string; file: string; partner?: boolean };
 export const pastClients: LogoItem[] = [
   { name: "Spiritus Agentic Solutions", file: "spiritus", partner: true },

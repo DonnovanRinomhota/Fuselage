@@ -12,14 +12,14 @@ function logoSrc(file: string) {
 
 /**
  * Logos moving left to right (Ernest, 22 Dec 2026). Spiritus comes first.
- * Only logos whose file exists are shown; the strip is hidden until at least one client logo is in place.
+ * Only logos whose file exists are shown. Sits near the bottom of the home page, after the FAQs.
  */
 export default function ClientStrip() {
   const logos = pastClients.flatMap((c) => {
     const src = logoSrc(c.file);
     return src ? [{ ...c, src }] : [];
   });
-  if (!logos.some((l) => !l.partner)) return null;
+  if (!logos.length) return null;
   // Repeat so the row is wide enough to loop without a gap, then double it for the seamless loop.
   const base = Array.from({ length: Math.max(1, Math.ceil(8 / logos.length)) }, () => logos).flat();
   const row = [...base, ...base];

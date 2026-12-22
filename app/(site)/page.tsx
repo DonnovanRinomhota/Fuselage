@@ -79,7 +79,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </div>
       </section>
 
-      <ClientStrip />
 
       <section className="section bg-chalk" id="partner">
         <div className="wrap">
@@ -105,6 +104,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       </section>
 
       <Faqs faqs={faqs} />
+      <ClientStrip />
     </>
   );
 }
